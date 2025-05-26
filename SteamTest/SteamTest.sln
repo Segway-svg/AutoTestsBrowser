@@ -5,6 +5,8 @@ VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteamTest", "SteamTest.csproj", "{C71BA282-DC30-4D57-9AD4-03C4CB6D1322}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SteamTestNunit", "..\SteamTestNunit\SteamTestNunit.csproj", "{97A6DBF3-63B5-4C87-A9CE-2ADB5A6655B4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{C71BA282-DC30-4D57-9AD4-03C4CB6D1322}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C71BA282-DC30-4D57-9AD4-03C4CB6D1322}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C71BA282-DC30-4D57-9AD4-03C4CB6D1322}.Release|Any CPU.Build.0 = Release|Any CPU
+		{97A6DBF3-63B5-4C87-A9CE-2ADB5A6655B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97A6DBF3-63B5-4C87-A9CE-2ADB5A6655B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97A6DBF3-63B5-4C87-A9CE-2ADB5A6655B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97A6DBF3-63B5-4C87-A9CE-2ADB5A6655B4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
