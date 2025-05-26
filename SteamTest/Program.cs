@@ -9,12 +9,8 @@ namespace SteamTest
     {
         private static void Main(string[] args)
         {
-            Driver driver = new Driver();
-            var chromeInstance = driver.GetChromeInstance();
 
-            chromeInstance.Navigate().GoToUrl("https://store.steampowered.com/");
 
-            Console.ReadKey();
         }
     }
 }
