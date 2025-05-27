@@ -39,11 +39,11 @@ namespace SteamTestNunit
 
             Assert.True(steamAboutPage.IsPageOpened());
 
+            Assert.True(steamAboutPage.IsOnlineBiggerThanInGame());
+
             steamAboutPage.ClickHomePage();
 
             Assert.True(steamHomePage.IsPageOpened());
-
-            Console.ReadKey();
         }
 
         [TearDown]
