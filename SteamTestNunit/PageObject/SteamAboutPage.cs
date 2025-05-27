@@ -18,17 +18,17 @@ namespace SteamTestNunit.PageObject
 
         public SteamAboutPage()
         {
-            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(15));
+            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
         }
 
         public bool IsPageOpened()
         {
-            return Driver.GetChromeInstance().FindElement(homePageContentElement).Displayed;
+            return _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
         public bool ClickHomePage()
         {
-            var aboutElement = Driver.GetChromeInstance().FindElement(homePageContentElement);
+            var aboutElement = _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement));
 
             aboutElement.Click();
 
@@ -46,8 +46,8 @@ namespace SteamTestNunit.PageObject
 
         public bool IsOnlineBiggerThanInGame()
         {
-            var gamersOnline = ConvertPlayersCount(Driver.GetChromeInstance().FindElement(gamersOnlineElement).Text);
-            var gamersInGame = ConvertPlayersCount(Driver.GetChromeInstance().FindElement(gamersInGameElement).Text);
+            var gamersOnline = ConvertPlayersCount(_wait.Until(o => Driver.GetChromeInstance().FindElement(gamersOnlineElement)).Text);
+            var gamersInGame = ConvertPlayersCount(_wait.Until(o => Driver.GetChromeInstance().FindElement(gamersInGameElement)).Text);
 
             return gamersOnline > gamersInGame;
         }

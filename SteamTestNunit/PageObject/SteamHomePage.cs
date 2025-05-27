@@ -18,17 +18,17 @@ namespace SteamTestNunit.PageObject
 
         public SteamHomePage()
         {
-            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(15));
+            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
         }
 
         public bool IsPageOpened()
         {
-            return Driver.GetChromeInstance().FindElement(homePageContentElement).Displayed;
+            return _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
         public bool ClickAboutPage()
         {
-            var aboutElement = Driver.GetChromeInstance().FindElement(aboutPageElement);
+            var aboutElement = _wait.Until(o => Driver.GetChromeInstance().FindElement(aboutPageElement));
 
             aboutElement.Click();
 

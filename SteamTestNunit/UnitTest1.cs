@@ -16,8 +16,8 @@ namespace SteamTestNunit
                             .AddJsonFile("appsettings.json").Build();
 
             var section = config.GetSection("SteamTestConfig");
+            
             var steamTestConfig = section.Get<SteamTestConfig>();
-
 
             if (steamTestConfig?.url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
