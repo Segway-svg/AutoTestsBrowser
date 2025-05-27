@@ -11,23 +11,17 @@ namespace SteamTestNunit.PageObject
 {
     public class SteamAboutPage
     {
-        private readonly IWebDriver _driver;
         private readonly WebDriverWait _wait;
         private By homePageContentElement => By.XPath("//*[@id='about_greeting']");
 
-        public SteamAboutPage(IWebDriver driver)
+        public SteamAboutPage()
         {
-            _driver = driver;
-            _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(15));
+            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(15));
         }
 
         public bool IsPageOpened()
         {
-            var element = _driver.FindElement(homePageContentElement);
-
-            return element != null;
+            return Driver.GetChromeInstance().FindElement(homePageContentElement).Displayed;
         }
-
-
     }
 }

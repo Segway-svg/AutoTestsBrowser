@@ -8,11 +8,12 @@ using System.Threading.Tasks;
 
 namespace SteamTest
 {
-    public class Driver
+    public static class Driver
     {
-        private ChromeDriver ChromeInstance { get; set; }
 
-        public IWebDriver GetChromeInstance()
+        private static ChromeDriver ChromeInstance { get; set; }
+
+        public static IWebDriver GetChromeInstance()
         {
             if (ChromeInstance == null)
             {
@@ -20,7 +21,7 @@ namespace SteamTest
 
                 options.AddArgument("--incognito");
                 options.AddArgument("--start-maximized");
- 
+
                 ChromeInstance = new ChromeDriver(options);
             }
 

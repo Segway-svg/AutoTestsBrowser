@@ -5,35 +5,34 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SteamTest;
 
 namespace SteamTestNunit.PageObject
 {
     public class SteamHomePage
     {
-        private readonly IWebDriver _driver;
         private readonly WebDriverWait _wait;
 
         private By homePageContentElement => By.XPath("//*[@class = 'home_page_content']");
         private By aboutPageElement => By.XPath("//*[@class='supernav_container']//a[contains(@href, 'about')]");
 
-        public SteamHomePage(IWebDriver driver)
+        public SteamHomePage()
         {
-            _driver = driver;
-            _wait = new WebDriverWait(driver, TimeSpan.FromSeconds(15));
+            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(15));
         }
 
         public bool IsPageOpened()
         {
-            var element = _driver.FindElement(homePageContentElement);
-
-            return element != null;
+            return Driver.GetChromeInstance().FindElement(homePageContentElement).Displayed;
         }
 
-        public void ClickAboutPage()
+        public bool ClickAboutPage()
         {
-            var aboutElement = _driver.FindElement(aboutPageElement);
+            var aboutElement = Driver.GetChromeInstance().FindElement(aboutPageElement);
 
             aboutElement.Click();
+
+            return true;
         }
     }
 }

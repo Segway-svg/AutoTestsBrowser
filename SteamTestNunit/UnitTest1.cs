@@ -2,15 +2,12 @@ using SteamTest;
 using Microsoft.Extensions.Configuration;
 using OpenQA.Selenium;
 using SteamTestNunit.PageObject;
+using OpenQA.Selenium.Support.UI;
 
 namespace SteamTestNunit
 {
     public class Tests
-    {
-        public string url { get; set; }
-        public IWebDriver browserInstance { get; set; }
-        public SteamHomePage homePage { get; set; }
-
+    {   
         [SetUp]
         public void Setup()
         {
@@ -21,58 +18,35 @@ namespace SteamTestNunit
             var section = config.GetSection("SteamTestConfig");
             var steamTestConfig = section.Get<SteamTestConfig>();
 
-            url = steamTestConfig.url;
 
-            Driver driver = new Driver();
-
-            browserInstance = driver.GetChromeInstance();
-            browserInstance.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
-
-            if (url == null)
+            if (steamTestConfig?.url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
 
-            browserInstance.Navigate().GoToUrl(url);
+            Driver.GetChromeInstance().Navigate().GoToUrl(steamTestConfig.url);
 
         }
 
         [Test]
         public void TestCase1()
         {
-            SteamHomePage steamHomePage = new SteamHomePage(browserInstance);
+            SteamHomePage steamHomePage = new SteamHomePage();
 
-            try
-            {
-                Assert.True(steamHomePage.IsPageOpened());
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail("Ќе получилось открыть главную страницу Steam");
-            }
+            Assert.True(steamHomePage.IsPageOpened());
 
             steamHomePage.ClickAboutPage();
 
-            SteamAboutPage steamAboutPage = new SteamAboutPage(browserInstance);
+            SteamAboutPage steamAboutPage = new SteamAboutPage();
 
-            try
-            {
-                Assert.True(steamAboutPage.IsPageOpened());
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail("Ќе получилось открыть About страницу Steam");
-            }
+            Assert.True(steamAboutPage.IsPageOpened());
 
             Console.ReadKey();
         }
 
-
-
-
         [TearDown]
         public void Dispose()
         {
-            browserInstance?.Quit();
-            browserInstance?.Dispose();
+            Driver.GetChromeInstance().Quit();
+            Driver.GetChromeInstance().Dispose();
         }
     }
 }
