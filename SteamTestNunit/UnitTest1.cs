@@ -39,6 +39,10 @@ namespace SteamTestNunit
 
             Assert.True(steamAboutPage.IsPageOpened());
 
+            steamAboutPage.ClickHomePage();
+
+            Assert.True(steamHomePage.IsPageOpened());
+
             Console.ReadKey();
         }
 
