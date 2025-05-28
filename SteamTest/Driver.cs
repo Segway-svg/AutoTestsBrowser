@@ -27,5 +27,10 @@ namespace SteamTest
 
             return ChromeInstance;
         }
+
+        public static void ClearInstance()
+        {
+            ChromeInstance = null;
+        }
     }
 }
