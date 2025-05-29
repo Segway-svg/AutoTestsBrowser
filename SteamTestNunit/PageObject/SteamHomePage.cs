@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SteamTest;
+using OpenQA.Selenium.Interactions;
 
 namespace SteamTestNunit.PageObject
 {
@@ -15,6 +16,11 @@ namespace SteamTestNunit.PageObject
 
         private By homePageContentElement => By.XPath("//*[@class = 'home_page_content']");
         private By aboutPageElement => By.XPath("//*[@class='supernav_container']//a[contains(@href, 'about')]");
+
+        private By popUpMenuElement => By.XPath("//*[contains(@class, 'popup_block_new')]//*[contains(@href, 'topsell')]");
+
+        private By noteWorthyElement => By.XPath("//*[@id='noteworthy_tab']//*[@class='pulldown_desktop']");
+        private By topSellerElement => By.XPath("//*[@class='popup_menu_item' and contains(@href, 'top')]");
 
         public SteamHomePage()
         {
@@ -26,13 +32,28 @@ namespace SteamTestNunit.PageObject
             return _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
-        public bool ClickAboutPage()
+        public void ClickAboutPage()
         {
-            var aboutElement = _wait.Until(o => Driver.GetChromeInstance().FindElement(aboutPageElement));
+            var aboutPage = _wait.Until(o => Driver.GetChromeInstance().FindElement(aboutPageElement));
 
-            aboutElement.Click();
+            aboutPage.Click();
+        }
 
-            return true;
+        public void ClickTopSeller()
+        {
+            var noteWorthy = _wait.Until(o => Driver.GetChromeInstance().FindElement(noteWorthyElement));
+
+            new Actions(Driver.GetChromeInstance())
+                .MoveToElement(noteWorthy)
+                .Perform();
+
+            var popUpMenu = _wait.Until(drv =>
+            {
+                var menu = drv.FindElement(popUpMenuElement);
+                return (menu.Displayed && menu.Enabled) ? menu : null;
+            });
+
+            popUpMenu.Click();
         }
     }
 }

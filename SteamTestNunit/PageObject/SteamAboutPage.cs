@@ -26,13 +26,11 @@ namespace SteamTestNunit.PageObject
             return _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
-        public bool ClickHomePage()
+        public void ClickHomePage()
         {
             var aboutElement = _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement));
 
             aboutElement.Click();
-
-            return true;
         }
 
         public long ConvertPlayersCount(string text)

@@ -11,6 +11,8 @@ namespace SteamTestNunit
         [SetUp]
         public void Setup()
         {
+            //TODO абстрактный класс на все page-ы
+         
             var config = new ConfigurationBuilder()
                             .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                             .AddJsonFile("appsettings.json").Build();
@@ -27,7 +29,7 @@ namespace SteamTestNunit
         }
 
         [Test]
-        public void TestCase1()
+        public void SteamHomeAboutPageTest()
         {
             SteamHomePage steamHomePage = new SteamHomePage();
 
@@ -44,13 +46,48 @@ namespace SteamTestNunit
             steamAboutPage.ClickHomePage();
 
             Assert.True(steamHomePage.IsPageOpened());
+
+            steamHomePage.ClickTopSeller();
+
+            TopSellersPage topSellersPage = new TopSellersPage();
+
+            topSellersPage.ClickShowMoreTopSellers();
+
+            Console.ReadKey();
+        }
+
+        [Test]
+        public void SteamTopSellerTest()
+        {
+            SteamHomePage steamHomePage = new SteamHomePage();
+
+            steamHomePage.ClickTopSeller();
+
+            // TODO ѕроверить, что topSellersPage открыт
+
+            TopSellersPage topSellersPage = new TopSellersPage();
+
+            topSellersPage.ClickShowMoreTopSellers();
+
+            FilterTopSellersPage filterTopSellersPage = new FilterTopSellersPage();
+
+            Assert.True(filterTopSellersPage.IsPageOpened());
+
+            filterTopSellersPage.ClickSteamLinuxCheckbox();
+
+            Assert.True(filterTopSellersPage.isSteamLinuxCheckboxSelected());
+
+            filterTopSellersPage.ClickPlayersCountCheckbox();
+
+            //Console.ReadKey();
+
         }
 
         [TearDown]
         public void Dispose()
         {
             Driver.GetChromeInstance().Quit();
-            Driver.GetChromeInstance().Dispose();
+            Driver.ClearInstance();
         }
     }
 }
