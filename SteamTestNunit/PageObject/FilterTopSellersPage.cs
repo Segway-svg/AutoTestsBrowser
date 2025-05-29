@@ -18,17 +18,18 @@ namespace SteamTestNunit.PageObject
         private By СheckBoxBlockContentElement => By.XPath("//*[@id='os']");
         private By UniquePageElement => By.XPath("//*[@class='page_content']");
         private By playersCountBlockElement => By.XPath("//*[@data-collapse-name='category3']");
-        //private By coopLanElement => By.XPath("//*[@id=\"additional_search_options\"]/div[5]/div[2]/div[7]");
-        //private By coopLanElement => By.XPath("//*[@id='additional_search_options']/div[5]/div[2]/div[8]/span/span/span[1]");
-        //private By coopLanElement => By.XPath("//*[@id=\"additional_search_options\"]/div[5]/div[2]/div[9]");
         private By coopLanElement => By.XPath("//*[@id=\"additional_search_options\"]/div[5]/div[2]/div[9]/span");
 
         private By SteamLinuxCheckboxElement => By.XPath("//*[contains(@data-collapse-name, 'os')]//*[contains(@data-loc, 'Steam')]");
-
-
-
+        private By actionCheckboxElement => By.XPath("//*[@id=\"TagFilter_Container\"]/div[2]/span[1]/span/span[1]");
+        private By genresBlockElement => By.XPath("//*[@id='additional_search_options']/div[3]/div[1]");
 
         private By TESTTOFIND => By.XPath("//*[@id='additional_search_options']/div[5]/div[2]");
+        private By searchRowsElement => By.XPath("//*[@id='search_resultsRows']//a");
+        private By gameNameElement => By.XPath("//*[@id='search_resultsRows']//span[contains(@class, 'title')]");
+        private By gamePriceElement => By.XPath("//*[@id='search_resultsRows']//*[contains(@class, 'discount_final_price')]");
+        private By gameReleaseDateElement => By.XPath("//*[@id='search_resultsRows']//*[contains(@class, 'col search_released responsive_secondrow')]");
+
 
         public FilterTopSellersPage()
         {
@@ -65,24 +66,29 @@ namespace SteamTestNunit.PageObject
 
             if (_wait.Until(d => d.FindElement(TESTTOFIND).GetCssValue("display") == "block"))
             {
-                //var coopLan = _wait.Until(drv =>
-                //{
-                //    var element = drv.FindElement(coopLanElement);
-                //    return element.Displayed && element.Enabled ? element : null;
-                //});
-
-                //var coopLan = _wait.Until(ExpectedConditions.ElementToBeClickable(coopLanElement));
-
-                //new Actions(Driver.GetChromeInstance())
-                //    .MoveToElement(coopLan)
-                //    .Perform();
-
                 Driver.GetChromeInstance().Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
 
                 var coopLan = Driver.GetChromeInstance().FindElement(coopLanElement);
 
                 coopLan.Click();
             }
+        }
+
+        public void ClickActionCheckbox()
+        {
+            var genresBlock = _wait.Until(o => Driver.GetChromeInstance().FindElement(genresBlockElement));
+
+            genresBlock.Click();
+
+            var actionCheckbox = _wait.Until(ExpectedConditions.ElementToBeClickable(actionCheckboxElement));
+
+            actionCheckbox.Click();
+        }
+
+        public void IsActionCheclboxSelected()
+        {
+            var genresBlock = _wait.Until(o => Driver.GetChromeInstance().FindElement(genresBlockElement));
+
         }
 
         public bool isSteamLinuxCheckboxSelected()
@@ -92,6 +98,20 @@ namespace SteamTestNunit.PageObject
             var isChecked = checkboxBlockContent.GetAttribute("value")?.Length != 0;
 
             return isChecked;
+        }
+
+        public void GetGameInfo()
+        {
+            GameObject.filterPageGameName = _wait.Until(o => Driver.GetChromeInstance().FindElements(gameNameElement).FirstOrDefault()?.Text);
+            GameObject.filterPageGamePrice = _wait.Until(o => Driver.GetChromeInstance().FindElements(gamePriceElement).FirstOrDefault()?.Text);
+            GameObject.filterPageGameReleaseDate = _wait.Until(o => Driver.GetChromeInstance().FindElements(gameReleaseDateElement).FirstOrDefault()?.Text);
+        }
+
+        public void ClickFirstGame()
+        {
+            var searchRows = _wait.Until(o => Driver.GetChromeInstance().FindElements(searchRowsElement).FirstOrDefault());
+
+            searchRows.Click();
         }
 
         public bool IsPageOpened()

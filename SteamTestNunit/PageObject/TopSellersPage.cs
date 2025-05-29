@@ -12,6 +12,7 @@ namespace SteamTestNunit.PageObject
     public class TopSellersPage
     {
         private readonly WebDriverWait _wait;
+        private By uniqueElement => By.XPath("//*[@id='page_root']");
         private By showMoreTopSellersElement => By.XPath("//*[contains(@class, '_DialogLayout Primary Focusable')]");
 
         public TopSellersPage()
@@ -24,6 +25,11 @@ namespace SteamTestNunit.PageObject
             var showMoreTopSellers = _wait.Until(o => Driver.GetChromeInstance().FindElement(showMoreTopSellersElement));
 
             showMoreTopSellers.Click();
+        }
+
+        public bool IsPageOpened()
+        {
+            return _wait.Until(o => Driver.GetChromeInstance().FindElement(uniqueElement)).Displayed;
         }
     }
 }

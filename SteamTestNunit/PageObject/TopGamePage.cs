@@ -29,12 +29,6 @@ namespace SteamTestNunit.PageObject
             
             var price = _wait.Until(o => Driver.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
 
-            if (price == "Бесплатные")
-                GameObject.mainPageGamePrice = "Бесплатно";
-            else
-                GameObject.mainPageGamePrice = price;
-            
-
             GameObject.mainPageGameReleaseDate = _wait.Until(o => Driver.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);
         }
     }

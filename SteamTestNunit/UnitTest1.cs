@@ -11,8 +11,6 @@ namespace SteamTestNunit
         [SetUp]
         public void Setup()
         {
-            //TODO абстрактный класс на все page-ы
-         
             var config = new ConfigurationBuilder()
                             .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                             .AddJsonFile("appsettings.json").Build();
@@ -25,7 +23,6 @@ namespace SteamTestNunit
                 Assert.Fail("Incorrect steam url in appsettings.json");
 
             Driver.GetChromeInstance().Navigate().GoToUrl(steamTestConfig.url);
-
         }
 
         [Test]
@@ -63,9 +60,9 @@ namespace SteamTestNunit
 
             steamHomePage.ClickTopSeller();
 
-            // TODO ѕроверить, что topSellersPage открыт
-
             TopSellersPage topSellersPage = new TopSellersPage();
+
+            topSellersPage.IsPageOpened();
 
             topSellersPage.ClickShowMoreTopSellers();
 
@@ -79,8 +76,17 @@ namespace SteamTestNunit
 
             filterTopSellersPage.ClickPlayersCountCheckbox();
 
-            //Console.ReadKey();
+            filterTopSellersPage.ClickActionCheckbox();
 
+            filterTopSellersPage.GetGameInfo();
+
+            filterTopSellersPage.ClickFirstGame();
+
+            TopGamePage topGamePage = new TopGamePage();
+
+            topGamePage.GetGameInfo();
+
+            Assert.True(GameObject.CompareFilterAndMainGameInfo());
         }
 
         [TearDown]
