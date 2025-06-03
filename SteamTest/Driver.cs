@@ -10,7 +10,6 @@ namespace SteamTest
 {
     public static class Driver
     {
-
         private static ChromeDriver ChromeInstance { get; set; }
 
         public static IWebDriver GetChromeInstance()
