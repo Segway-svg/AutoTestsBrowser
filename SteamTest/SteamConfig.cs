@@ -17,12 +17,11 @@ namespace SteamTest
         public static string? url { get; set; }
         public static WebDriverWait _wait;
 
-
         public static void ConfigureSteamData()
         {
             var config = new ConfigurationBuilder()
-                    .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
-                    .AddJsonFile("appsettings.json").Build();
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("appsettings.json").Build();
 
             var section = config.GetSection("SteamTestConfig");
 
@@ -40,7 +39,7 @@ namespace SteamTest
                 var options = new ChromeOptions();
 
                 options.AddArgument("--incognito");
-                options.AddArgument("--start-maximized");
+                options.AddArgument("--lang=en-US");
 
                 ChromeInstance = new ChromeDriver(options);
             }

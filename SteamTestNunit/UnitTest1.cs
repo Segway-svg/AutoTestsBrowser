@@ -18,6 +18,8 @@ namespace SteamTestNunit
                 Assert.Fail("Incorrect steam url in appsettings.json");
             
             SteamConfig.GetChromeInstance().Navigate().GoToUrl(SteamConfig.url);
+
+            SteamConfig.GetChromeInstance().Manage().Window.Maximize();
         }
 
         [Test]
