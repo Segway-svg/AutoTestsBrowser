@@ -1,14 +1,11 @@
 using SteamTest;
-using Microsoft.Extensions.Configuration;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 using SteamTestNunit.PageObject.Objects;
 using SteamTestNunit.PageObject.Pages;
 
 namespace SteamTestNunit
 {
     public class Tests
-    {   
+    {
         [SetUp]
         public void Setup()
         {
@@ -16,7 +13,7 @@ namespace SteamTestNunit
 
             if (SteamConfig.Url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
-            
+
             SteamConfig.GetChromeInstance().Navigate().GoToUrl(SteamConfig.Url);
 
             SteamConfig.GetChromeInstance().Manage().Window.Maximize();

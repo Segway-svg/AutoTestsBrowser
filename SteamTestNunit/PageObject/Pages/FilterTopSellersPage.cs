@@ -1,13 +1,7 @@
 ﻿using OpenQA.Selenium.Support.UI;
 using OpenQA.Selenium;
 using SteamTest;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using SeleniumExtras.WaitHelpers;
-using OpenQA.Selenium.Interactions;
 using SteamTestNunit.PageObject.Objects;
 
 namespace SteamTestNunit.PageObject.Pages
