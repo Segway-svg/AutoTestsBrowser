@@ -8,7 +8,7 @@ namespace SteamTest
 {
     public class SteamTestConfigData
     {
-        public string url { get; set; }
-        public string driver { get; set; }
+        public string Url { get; set; }
+        public string Browser { get; set; }
     }
 }

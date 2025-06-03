@@ -14,8 +14,8 @@ namespace SteamTest
     {
         private static ChromeDriver? ChromeInstance { get; set; }
 
-        public static string? url { get; set; }
-        public static WebDriverWait _wait { get; set; }
+        public static string? Url { get; set; }
+        public static WebDriverWait Wait { get; set; }
 
         public static void ConfigureSteamData()
         {
@@ -27,9 +27,9 @@ namespace SteamTest
 
             var steamTestConfig = section.Get<SteamTestConfigData>();
 
-            url = steamTestConfig?.url;
+            Url = steamTestConfig?.Url;
 
-            _wait = new WebDriverWait(GetChromeInstance(), TimeSpan.FromSeconds(10));
+            Wait = new WebDriverWait(GetChromeInstance(), TimeSpan.FromSeconds(10));
         }
 
         public static IWebDriver GetChromeInstance()

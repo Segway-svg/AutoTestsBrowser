@@ -22,25 +22,25 @@ namespace SteamTestNunit.PageObject.Pages
 
         public bool IsPageOpened()
         {
-            return SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
+            return SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
         public void ClickAboutPage()
         {
-            var aboutPage = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(aboutPageElement));
+            var aboutPage = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(aboutPageElement));
 
             aboutPage.Click();
         }
 
         public void ClickTopSeller()
         {
-            var noteWorthy = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(noteWorthyElement));
+            var noteWorthy = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(noteWorthyElement));
 
             new Actions(SteamConfig.GetChromeInstance())
                 .MoveToElement(noteWorthy)
                 .Perform();
 
-            var popUpMenu = SteamConfig._wait.Until(drv =>
+            var popUpMenu = SteamConfig.Wait.Until(drv =>
             {
                 var menu = drv.FindElement(popUpMenuElement);
                 return menu.Displayed && menu.Enabled ? menu : null;

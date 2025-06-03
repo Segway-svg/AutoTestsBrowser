@@ -16,14 +16,14 @@ namespace SteamTestNunit.PageObject.Pages
 
         public void ClickShowMoreTopSellers()
         {
-            var showMoreTopSellers = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(showMoreTopSellersElement));
+            var showMoreTopSellers = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(showMoreTopSellersElement));
 
             showMoreTopSellers.Click();
         }
 
         public bool IsPageOpened()
         {
-            return SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(uniqueElement)).Displayed;
+            return SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(uniqueElement)).Displayed;
         }
     }
 }

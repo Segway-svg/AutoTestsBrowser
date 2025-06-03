@@ -17,12 +17,12 @@ namespace SteamTestNunit.PageObject.Pages
 
         public bool IsPageOpened()
         {
-            return SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
+            return SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
         public void ClickHomePage()
         {
-            var aboutElement = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement));
+            var aboutElement = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement));
 
             aboutElement.Click();
         }
@@ -38,8 +38,8 @@ namespace SteamTestNunit.PageObject.Pages
 
         public bool IsOnlineBiggerThanInGame()
         {
-            var gamersOnline = ConvertPlayersCount(SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersOnlineElement)).Text);
-            var gamersInGame = ConvertPlayersCount(SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersInGameElement)).Text);
+            var gamersOnline = ConvertPlayersCount(SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersOnlineElement)).Text);
+            var gamersInGame = ConvertPlayersCount(SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersInGameElement)).Text);
 
             return gamersOnline > gamersInGame;
         }

@@ -14,10 +14,10 @@ namespace SteamTestNunit
         {
             SteamConfig.ConfigureSteamData();
 
-            if (SteamConfig.url == null)
+            if (SteamConfig.Url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
             
-            SteamConfig.GetChromeInstance().Navigate().GoToUrl(SteamConfig.url);
+            SteamConfig.GetChromeInstance().Navigate().GoToUrl(SteamConfig.Url);
 
             SteamConfig.GetChromeInstance().Manage().Window.Maximize();
         }

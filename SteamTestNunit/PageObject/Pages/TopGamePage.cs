@@ -17,11 +17,11 @@ namespace SteamTestNunit.PageObject.Pages
         private By firstGameReleaseDateElement => By.XPath("//*[@class='release_date']//*[@class='date']");
         public void GetGameInfo()
         {
-            GameObject.mainPageGameName = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameNameElement).Text);
+            GameObject.mainPageGameName = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameNameElement).Text);
 
-            var price = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
+            var price = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
 
-            GameObject.mainPageGameReleaseDate = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);
+            GameObject.mainPageGameReleaseDate = SteamConfig.Wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);
         }
     }
 }
