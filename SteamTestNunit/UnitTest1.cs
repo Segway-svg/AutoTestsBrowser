@@ -11,18 +11,12 @@ namespace SteamTestNunit
         [SetUp]
         public void Setup()
         {
-            var config = new ConfigurationBuilder()
-                            .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
-                            .AddJsonFile("appsettings.json").Build();
+            SteamConfig.ConfigureSteamData();
 
-            var section = config.GetSection("SteamTestConfig");
-            
-            var steamTestConfig = section.Get<SteamTestConfig>();
-
-            if (steamTestConfig?.url == null)
+            if (SteamConfig.url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
-
-            Driver.GetChromeInstance().Navigate().GoToUrl(steamTestConfig.url);
+            
+            SteamConfig.GetChromeInstance().Navigate().GoToUrl(SteamConfig.url);
         }
 
         [Test]
@@ -92,8 +86,8 @@ namespace SteamTestNunit
         [TearDown]
         public void Dispose()
         {
-            Driver.GetChromeInstance().Quit();
-            Driver.ClearInstance();
+            SteamConfig.GetChromeInstance().Quit();
+            SteamConfig.ClearInstance();
         }
     }
 }

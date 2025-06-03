@@ -11,25 +11,16 @@ namespace SteamTestNunit.PageObject
 {
     public class TopGamePage
     {
-        private readonly WebDriverWait _wait;
         private By firstGameNameElement => By.XPath("//*[@id='appHubAppName']");
-        //TODO FirstOrDef FindElementS
         private By firstGamePriceElement => By.XPath("//*[contains(@class, 'game_area_purchase_game_wrapper')]//*[@class='discount_final_price']");
         private By firstGameReleaseDateElement => By.XPath("//*[@class='release_date']//*[@class='date']");
-
-
-        public TopGamePage()
-        {
-            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
-        }
-
         public void GetGameInfo()
         {
-            GameObject.mainPageGameName = _wait.Until(o => Driver.GetChromeInstance().FindElement(firstGameNameElement).Text);
+            GameObject.mainPageGameName = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameNameElement).Text);
             
-            var price = _wait.Until(o => Driver.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
+            var price = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
 
-            GameObject.mainPageGameReleaseDate = _wait.Until(o => Driver.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);
+            GameObject.mainPageGameReleaseDate = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);
         }
     }
 }

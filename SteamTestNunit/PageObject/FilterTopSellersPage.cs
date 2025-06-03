@@ -13,7 +13,6 @@ namespace SteamTestNunit.PageObject
 {
     public class FilterTopSellersPage
     {
-        private readonly WebDriverWait _wait;
         private By firstGameElement => By.XPath("");
         private By СheckBoxBlockContentElement => By.XPath("//*[@id='os']");
         private By UniquePageElement => By.XPath("//*[@class='page_content']");
@@ -30,15 +29,9 @@ namespace SteamTestNunit.PageObject
         private By gamePriceElement => By.XPath("//*[@id='search_resultsRows']//*[contains(@class, 'discount_final_price')]");
         private By gameReleaseDateElement => By.XPath("//*[@id='search_resultsRows']//*[contains(@class, 'col search_released responsive_secondrow')]");
 
-
-        public FilterTopSellersPage()
-        {
-            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
-        }
-
         public void ClickSteamLinuxCheckbox()
         {
-            var steamLinuxCheckbox= _wait.Until(o => Driver.GetChromeInstance().FindElement(SteamLinuxCheckboxElement));
+            var steamLinuxCheckbox= SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(SteamLinuxCheckboxElement));
 
             steamLinuxCheckbox.Click();
         }
@@ -54,21 +47,21 @@ namespace SteamTestNunit.PageObject
 
         public void ClickPlayersCountCheckbox()
         {
-            var playersCountBlock = _wait.Until(o => Driver.GetChromeInstance().FindElement(playersCountBlockElement));
+            var playersCountBlock = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(playersCountBlockElement));
 
             playersCountBlock.Click();
 
-            _wait.Until(d => d.FindElement(TESTTOFIND).GetCssValue("display") == "block");
+            SteamConfig._wait.Until(d => d.FindElement(TESTTOFIND).GetCssValue("display") == "block");
 
-            var wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
+            var wait = new WebDriverWait(SteamConfig.GetChromeInstance(), TimeSpan.FromSeconds(10));
 
             wait.Until(ElementHasCssDisplayValue(TESTTOFIND, "block"));
 
-            if (_wait.Until(d => d.FindElement(TESTTOFIND).GetCssValue("display") == "block"))
+            if (SteamConfig._wait.Until(d => d.FindElement(TESTTOFIND).GetCssValue("display") == "block"))
             {
-                Driver.GetChromeInstance().Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+                SteamConfig.GetChromeInstance().Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
 
-                var coopLan = Driver.GetChromeInstance().FindElement(coopLanElement);
+                var coopLan = SteamConfig.GetChromeInstance().FindElement(coopLanElement);
 
                 coopLan.Click();
             }
@@ -76,24 +69,24 @@ namespace SteamTestNunit.PageObject
 
         public void ClickActionCheckbox()
         {
-            var genresBlock = _wait.Until(o => Driver.GetChromeInstance().FindElement(genresBlockElement));
+            var genresBlock = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(genresBlockElement));
 
             genresBlock.Click();
 
-            var actionCheckbox = _wait.Until(ExpectedConditions.ElementToBeClickable(actionCheckboxElement));
+            var actionCheckbox = SteamConfig._wait.Until(ExpectedConditions.ElementToBeClickable(actionCheckboxElement));
 
             actionCheckbox.Click();
         }
 
         public void IsActionCheclboxSelected()
         {
-            var genresBlock = _wait.Until(o => Driver.GetChromeInstance().FindElement(genresBlockElement));
+            var genresBlock = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(genresBlockElement));
 
         }
 
         public bool isSteamLinuxCheckboxSelected()
         {
-            var checkboxBlockContent = _wait.Until(o => Driver.GetChromeInstance().FindElement(СheckBoxBlockContentElement));
+            var checkboxBlockContent = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(СheckBoxBlockContentElement));
 
             var isChecked = checkboxBlockContent.GetAttribute("value")?.Length != 0;
 
@@ -102,21 +95,21 @@ namespace SteamTestNunit.PageObject
 
         public void GetGameInfo()
         {
-            GameObject.filterPageGameName = _wait.Until(o => Driver.GetChromeInstance().FindElements(gameNameElement).FirstOrDefault()?.Text);
-            GameObject.filterPageGamePrice = _wait.Until(o => Driver.GetChromeInstance().FindElements(gamePriceElement).FirstOrDefault()?.Text);
-            GameObject.filterPageGameReleaseDate = _wait.Until(o => Driver.GetChromeInstance().FindElements(gameReleaseDateElement).FirstOrDefault()?.Text);
+            GameObject.filterPageGameName = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(gameNameElement).FirstOrDefault()?.Text);
+            GameObject.filterPageGamePrice = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(gamePriceElement).FirstOrDefault()?.Text);
+            GameObject.filterPageGameReleaseDate = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(gameReleaseDateElement).FirstOrDefault()?.Text);
         }
 
         public void ClickFirstGame()
         {
-            var searchRows = _wait.Until(o => Driver.GetChromeInstance().FindElements(searchRowsElement).FirstOrDefault());
+            var searchRows = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(searchRowsElement).FirstOrDefault());
 
             searchRows.Click();
         }
 
         public bool IsPageOpened()
         {
-            return _wait.Until(o => Driver.GetChromeInstance().FindElement(UniquePageElement)).Displayed;
+            return SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(UniquePageElement)).Displayed;
         }
     }
 }

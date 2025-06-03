@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SteamTest
 {
-    public class SteamTestConfig
+    public class SteamTestConfigData
     {
         public string url { get; set; }
         public string driver { get; set; }

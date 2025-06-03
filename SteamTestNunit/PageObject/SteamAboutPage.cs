@@ -11,24 +11,18 @@ namespace SteamTestNunit.PageObject
 {
     public class SteamAboutPage
     {
-        private readonly WebDriverWait _wait;
         private By homePageContentElement => By.XPath("//*[@class='supernav_container']//a[contains(@data-tooltip-content, 'Store')]");
         private By gamersOnlineElement => By.XPath("//*[@class='online_stat' and contains(*//@class, 'gamers_online')]");
         private By gamersInGameElement => By.XPath("//*[@class='online_stat' and contains(*//@class, 'gamers_in_game')]");
 
-        public SteamAboutPage()
-        {
-            _wait = new WebDriverWait(Driver.GetChromeInstance(), TimeSpan.FromSeconds(10));
-        }
-
         public bool IsPageOpened()
         {
-            return _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
+            return SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement)).Displayed;
         }
 
         public void ClickHomePage()
         {
-            var aboutElement = _wait.Until(o => Driver.GetChromeInstance().FindElement(homePageContentElement));
+            var aboutElement = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(homePageContentElement));
 
             aboutElement.Click();
         }
@@ -44,8 +38,8 @@ namespace SteamTestNunit.PageObject
 
         public bool IsOnlineBiggerThanInGame()
         {
-            var gamersOnline = ConvertPlayersCount(_wait.Until(o => Driver.GetChromeInstance().FindElement(gamersOnlineElement)).Text);
-            var gamersInGame = ConvertPlayersCount(_wait.Until(o => Driver.GetChromeInstance().FindElement(gamersInGameElement)).Text);
+            var gamersOnline = ConvertPlayersCount(SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersOnlineElement)).Text);
+            var gamersInGame = ConvertPlayersCount(SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(gamersInGameElement)).Text);
 
             return gamersOnline > gamersInGame;
         }
