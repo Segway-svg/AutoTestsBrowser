@@ -12,10 +12,10 @@ namespace SteamTest
 {
     public static class SteamConfig
     {
-        private static ChromeDriver ChromeInstance { get; set; }
+        private static ChromeDriver? ChromeInstance { get; set; }
 
         public static string? url { get; set; }
-        public static WebDriverWait _wait;
+        public static WebDriverWait _wait { get; set; }
 
         public static void ConfigureSteamData()
         {
@@ -49,6 +49,7 @@ namespace SteamTest
 
         public static void ClearInstance()
         {
+            SteamConfig.GetChromeInstance().Quit();
             ChromeInstance = null;
         }
     }

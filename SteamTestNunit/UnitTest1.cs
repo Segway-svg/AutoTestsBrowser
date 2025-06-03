@@ -87,7 +87,6 @@ namespace SteamTestNunit
         [TearDown]
         public void Dispose()
         {
-            SteamConfig.GetChromeInstance().Quit();
             SteamConfig.ClearInstance();
         }
     }
