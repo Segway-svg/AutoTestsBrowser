@@ -43,8 +43,6 @@ namespace SteamTestNunit
             TopSellersPage topSellersPage = new TopSellersPage();
 
             topSellersPage.ClickShowMoreTopSellers();
-
-            Console.ReadKey();
         }
 
         [Test]
