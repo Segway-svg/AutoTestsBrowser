@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SteamTestNunit.PageObject
+namespace SteamTestNunit.PageObject.Pages
 {
     public class TopSellersPage
     {

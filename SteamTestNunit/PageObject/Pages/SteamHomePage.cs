@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using SteamTest;
 using OpenQA.Selenium.Interactions;
 
-namespace SteamTestNunit.PageObject
+namespace SteamTestNunit.PageObject.Pages
 {
     public class SteamHomePage
     {
@@ -43,7 +43,7 @@ namespace SteamTestNunit.PageObject
             var popUpMenu = SteamConfig._wait.Until(drv =>
             {
                 var menu = drv.FindElement(popUpMenuElement);
-                return (menu.Displayed && menu.Enabled) ? menu : null;
+                return menu.Displayed && menu.Enabled ? menu : null;
             });
 
             popUpMenu.Click();

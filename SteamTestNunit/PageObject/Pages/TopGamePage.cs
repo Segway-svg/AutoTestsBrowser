@@ -6,8 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SteamTest;
+using SteamTestNunit.PageObject.Objects;
 
-namespace SteamTestNunit.PageObject
+namespace SteamTestNunit.PageObject.Pages
 {
     public class TopGamePage
     {
@@ -17,7 +18,7 @@ namespace SteamTestNunit.PageObject
         public void GetGameInfo()
         {
             GameObject.mainPageGameName = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameNameElement).Text);
-            
+
             var price = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElements(firstGamePriceElement).FirstOrDefault()?.Text.Replace(".", "").Replace(" ", ""));
 
             GameObject.mainPageGameReleaseDate = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(firstGameReleaseDateElement).Text);

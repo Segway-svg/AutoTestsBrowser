@@ -1,8 +1,9 @@
 using SteamTest;
 using Microsoft.Extensions.Configuration;
 using OpenQA.Selenium;
-using SteamTestNunit.PageObject;
 using OpenQA.Selenium.Support.UI;
+using SteamTestNunit.PageObject.Objects;
+using SteamTestNunit.PageObject.Pages;
 
 namespace SteamTestNunit
 {

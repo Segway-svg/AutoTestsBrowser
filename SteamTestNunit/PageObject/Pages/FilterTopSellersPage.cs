@@ -8,8 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using SeleniumExtras.WaitHelpers;
 using OpenQA.Selenium.Interactions;
+using SteamTestNunit.PageObject.Objects;
 
-namespace SteamTestNunit.PageObject
+namespace SteamTestNunit.PageObject.Pages
 {
     public class FilterTopSellersPage
     {
@@ -31,7 +32,7 @@ namespace SteamTestNunit.PageObject
 
         public void ClickSteamLinuxCheckbox()
         {
-            var steamLinuxCheckbox= SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(SteamLinuxCheckboxElement));
+            var steamLinuxCheckbox = SteamConfig._wait.Until(o => SteamConfig.GetChromeInstance().FindElement(SteamLinuxCheckboxElement));
 
             steamLinuxCheckbox.Click();
         }
