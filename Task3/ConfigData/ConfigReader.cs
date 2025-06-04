@@ -5,20 +5,20 @@ namespace Task3.ConfigData
     public static class ConfigReader
     {
         public static string Url { get; set; }
-        public static int Browser { get; set; }
+        public static string Browser { get; set; }
 
-        public static void ConfigureSteamData()
+        public static void ConfigureData()
         {
             var config = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile("appsettings.json").Build();
 
-            var section = config.GetSection("ConfigDataJsonParsed");
+            var section = config.GetSection("ConfigData");
 
-            var configDataJsonParsed = section.Get<ConfigDataJsonParsed>();
+            var configDataJsonParsed = section.Get<ConfigData>();
 
             Url = configDataJsonParsed.Url;
-            
+            Browser = configDataJsonParsed.Browser;
         }
     }
 }

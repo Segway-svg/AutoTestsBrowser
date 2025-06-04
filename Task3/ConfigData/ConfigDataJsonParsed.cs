@@ -6,10 +6,9 @@ using System.Threading.Tasks;
 
 namespace Task3.ConfigData
 {
-    public class ConfigDataJsonParsed
+    public class ConfigData
     {
         public required string Url { get; set; }
         public required string Browser { get; set; }
-
     }
 }
