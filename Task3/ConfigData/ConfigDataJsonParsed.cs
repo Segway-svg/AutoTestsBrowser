@@ -10,5 +10,6 @@ namespace Task3.ConfigData
     {
         public required string Url { get; set; }
         public required string Browser { get; set; }
+        public required int MainPageWaitTimeout { get; set; }
     }
 }
