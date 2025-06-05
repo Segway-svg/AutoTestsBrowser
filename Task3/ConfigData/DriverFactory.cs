@@ -14,7 +14,7 @@ namespace Task3.ConfigData
             if (ChromeInstance != null) return ChromeInstance;
             else if (FirefoxInstance != null) return FirefoxInstance;
 
-            browser =  browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
+            browser = browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
 
             switch (browser)
             {

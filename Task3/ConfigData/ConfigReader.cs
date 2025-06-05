@@ -7,6 +7,7 @@ namespace Task3.ConfigData
         public static string Url { get; set; }
         public static string Browser { get; set; }
         public static int MainPageWaitTimeout { get; set; }
+        public static int FindElementWaitTimeout { get; set; }
 
         public static void ConfigureData()
         {
@@ -21,6 +22,7 @@ namespace Task3.ConfigData
             Url = configDataJsonParsed.Url;
             Browser = configDataJsonParsed.Browser;
             MainPageWaitTimeout = configDataJsonParsed.MainPageWaitTimeout;
+            FindElementWaitTimeout = configDataJsonParsed.FindElementWaitTimeout;
         }
     }
 }

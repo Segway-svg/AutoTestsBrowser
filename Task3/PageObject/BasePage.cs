@@ -1,11 +1,5 @@
 ﻿using OpenQA.Selenium;
-using OpenQA.Selenium.BiDi.Modules.BrowsingContext;
 using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Task3.ConfigData;
 
 namespace Task3.PageObject
@@ -37,6 +31,5 @@ namespace Task3.PageObject
 
             return wait.Until(o => DriverFactory.GetBrowser().FindElements(locator)).ToList();
         }
-
     }
 }
