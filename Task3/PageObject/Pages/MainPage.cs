@@ -20,6 +20,5 @@ namespace Task3.PageObject.Pages
         {
             alertsButton.Click(ConfigReader.MainPageWaitTimeout);
         }
-
     }
 }

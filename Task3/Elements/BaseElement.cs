@@ -7,12 +7,12 @@ namespace Task3.Elements
     public class BaseElement
     {
         protected By Locator { get; }
-        public BaseElement(By locator)
+        public BaseElement(By locator = null)
         {
             Locator = locator;
         }
 
-        private WebDriverWait GetWebDriverWait(int seconds)
+        protected WebDriverWait GetWebDriverWait(int seconds)
         {
             return new WebDriverWait(DriverFactory.GetBrowser(), TimeSpan.FromSeconds(seconds));
         }
