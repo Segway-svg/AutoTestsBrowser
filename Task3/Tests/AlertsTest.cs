@@ -27,6 +27,10 @@ namespace Task3.Tests
             alertsFrameWindowPage.ClickConfirmButton();
             alertsFrameWindowPage.ClickConfirmAlert();
             alertsFrameWindowPage.IsConfirmAlertClicked();
+            alertsFrameWindowPage.ClickPromptButton();
+
+            Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened(), "Can't open Alert Text to Enter Form");
+
 
 
         }

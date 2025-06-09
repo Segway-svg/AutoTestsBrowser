@@ -36,9 +36,9 @@ namespace Task3.Elements
             }
         }
 
-        public string GetText()
+        public virtual string GetText(int seconds)
         {
-            var textBlock = FindElement(ConfigReader.FindElementWaitTimeout);
+            var textBlock = FindElement(seconds);
 
             return textBlock.Text;
         }

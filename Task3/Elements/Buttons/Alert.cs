@@ -37,7 +37,7 @@ namespace Task3.Elements.Buttons
             }
         }
 
-        public string GetText(int seconds)
+        public override string GetText(int seconds)
         {
             try
             {
