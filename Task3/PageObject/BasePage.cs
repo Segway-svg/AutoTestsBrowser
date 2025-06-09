@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using SeleniumExtras.WaitHelpers;
 using Task3.ConfigData;
 
 namespace Task3.PageObject
@@ -16,6 +17,29 @@ namespace Task3.PageObject
             var wait = GetWebDriverWait(seconds);
 
             return wait.Until(o => DriverFactory.GetBrowser().FindElement(locator)).Displayed;
+        }
+
+        protected bool IsFormOpened(int seconds)
+        {
+            var wait = GetWebDriverWait(seconds);
+
+            try
+            {
+                wait.Until(ExpectedConditions.AlertIsPresent());
+
+                var alert = DriverFactory.GetBrowser().SwitchTo().Alert();
+
+                var text = alert.Text;
+
+                if (text == "You clicked a button" && alert != null)
+                    return true;
+
+                return false;
+            }
+            catch (NoAlertPresentException)
+            {
+                return false;
+            }
         }
 
         protected IWebElement GetElement(By locator, int seconds)

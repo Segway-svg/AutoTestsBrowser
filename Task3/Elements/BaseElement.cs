@@ -24,7 +24,7 @@ namespace Task3.Elements
             return wait.Until(drv => drv.FindElement(Locator));
         }
 
-        public bool IsDisplayed(int seconds)
+        protected bool IsDisplayed(int seconds)
         {
             try
             {
