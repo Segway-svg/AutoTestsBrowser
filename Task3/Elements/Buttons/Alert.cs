@@ -59,15 +59,10 @@ namespace Task3.Elements.Buttons
 
         public bool IsPresent(int seconds)
         {
-            try
-            {
-                GetCurrentAlert(seconds);
-                return true;
-            }
-            catch (NoAlertPresentException)
-            {
+            if (GetCurrentAlert(seconds) == null)
                 return false;
-            }
+
+            return true;
         }
     }
 }

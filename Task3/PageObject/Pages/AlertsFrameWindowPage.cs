@@ -7,8 +7,10 @@ namespace Task3.PageObject.Pages
     public class AlertsFrameWindowPage : BasePage
     {
         private By alertsFrameWindowPageUniqueElement => By.XPath("//*[@id='app']//*[@class='left-pannel']");
+        private TextBlock confirmTextElement => new TextBlock(By.XPath("//*[@id='confirmResult']"));
         private Button alertsTabButton => new Button(By.XPath("//*[@id='item-1']//*[@class='text' and text()='Alerts']"));
         private Button alertsClickMeButton => new Button(By.XPath("//*[@id='alertButton']"));
+        private Button ConfirmButton => new Button(By.XPath("//*[@id='confirmButton']"));
         private Alert alertForm { get; set; } = new Alert();
 
         public bool IsAlertsFrameWindowPageOpened()
@@ -26,6 +28,11 @@ namespace Task3.PageObject.Pages
             alertsClickMeButton.Click(ConfigReader.DefaultWaitTimeout);
         }
 
+        public void ClickConfirmButton()
+        {
+            ConfirmButton.Click(ConfigReader.DefaultWaitTimeout);
+        }
+
         public bool IsAlertsFormClicked()
         {
             var alertText = alertForm.GetText(ConfigReader.FormWaitTimeout);
@@ -38,9 +45,22 @@ namespace Task3.PageObject.Pages
             alertForm.ClickOk(ConfigReader.FormWaitTimeout);
         }
 
+        public void ClickConfirmAlert()
+        {
+            alertForm.ClickOk(ConfigReader.FormWaitTimeout);
+        }
+
         public bool IsAlertClosed()
         {
             return !alertForm.IsPresent(ConfigReader.FormWaitTimeout);
+        }
+
+        public bool IsConfirmAlertClicked()
+        {
+            if (confirmTextElement.GetText() == "You selected Ok")
+                return true;
+
+            return false;
         }
     }
 }

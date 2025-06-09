@@ -36,6 +36,13 @@ namespace Task3.Elements
             }
         }
 
+        public string GetText()
+        {
+            var textBlock = FindElement(ConfigReader.FindElementWaitTimeout);
+
+            return textBlock.Text;
+        }
+
         public void Click(int seconds)
         {
             FindElement(seconds).Click();
