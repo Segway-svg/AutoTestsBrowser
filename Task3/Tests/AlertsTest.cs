@@ -12,6 +12,11 @@ namespace Task3.Tests
             Assert.That(mainPage.IsMainPageOpened(), "Main page did not open");
 
             mainPage.ClickAlertsButton();
+
+            AlertsFrameWindowPage alertsFrameWindowPage = new AlertsFrameWindowPage();
+
+            Assert.That(alertsFrameWindowPage.IsAlertsFrameWindowPageOpened(), "AlertsFrameWindow page did not open");
+
         }
 
     }

@@ -59,11 +59,17 @@ namespace Task3.ConfigData
 
         public static void ClearInstance()
         {
-            GetChromeInstance().Quit();
-            ChromeInstance = null;
+            if (ChromeInstance != null)
+            {
+                GetChromeInstance().Quit();
+                ChromeInstance = null;
+            }
 
-            GetFirefoxInstance().Quit();
-            FirefoxInstance = null;
+            if (FirefoxInstance != null)
+            {
+                GetFirefoxInstance().Quit();
+                FirefoxInstance = null;
+            }
         }
     }
 }
