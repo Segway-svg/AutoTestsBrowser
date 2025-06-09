@@ -12,9 +12,6 @@ namespace Task3.Elements.Buttons
     {
         public TextBlock(By locator) : base(locator) { }
 
-        public void EnterText(string text)
-        {
-
-        }
+        
     }
 }

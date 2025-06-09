@@ -31,8 +31,13 @@ namespace Task3.Tests
 
             Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened(), "Can't open Alert Text to Enter Form");
 
+            var enteredText = alertsFrameWindowPage.EnterText();
+            
+            alertsFrameWindowPage.ClickAlertOk();
 
+            var resultText = alertsFrameWindowPage.GetEnteredTextResult().Replace("You entered ", "");
 
+            Assert.That(enteredText == resultText, "Texts are different");
         }
     }
 }

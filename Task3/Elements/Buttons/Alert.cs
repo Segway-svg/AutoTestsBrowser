@@ -64,5 +64,16 @@ namespace Task3.Elements.Buttons
 
             return true;
         }
+
+        public string EnterText(int seconds)
+        {
+            var guid = Guid.NewGuid().ToString();
+
+            var alert = GetCurrentAlert(seconds);
+
+            alert.SendKeys(guid);
+
+            return guid;
+        }
     }
 }

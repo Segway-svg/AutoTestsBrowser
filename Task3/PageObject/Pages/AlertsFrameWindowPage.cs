@@ -8,6 +8,7 @@ namespace Task3.PageObject.Pages
     {
         private By alertsFrameWindowPageUniqueElement => By.XPath("//*[@id='app']//*[@class='left-pannel']");
         private TextBlock confirmTextElement => new TextBlock(By.XPath("//*[@id='confirmResult']"));
+        private TextBlock promptResultTextElement => new TextBlock(By.XPath("//*[@id='promptResult']"));
         private Button alertsTabButton => new Button(By.XPath("//*[@id='item-1']//*[@class='text' and text()='Alerts']"));
         private Button promptButton => new Button(By.XPath("//*[@id='promtButton']"));
         private Button alertsClickMeButton => new Button(By.XPath("//*[@id='alertButton']"));
@@ -76,6 +77,15 @@ namespace Task3.PageObject.Pages
                 return true;
 
             return false;
+        }
+        public string EnterText()
+        {
+            return alertTextForm.EnterText(ConfigReader.FormWaitTimeout);
+        }
+
+        public string GetEnteredTextResult()
+        {
+            return promptResultTextElement.GetText(ConfigReader.DefaultWaitTimeout);
         }
     }
 }
