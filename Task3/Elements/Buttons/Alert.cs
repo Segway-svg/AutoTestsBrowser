@@ -1,12 +1,4 @@
 ﻿using OpenQA.Selenium;
-using SeleniumExtras.WaitHelpers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Task3.ConfigData;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Task3.Elements.Buttons
 {
@@ -16,10 +8,10 @@ namespace Task3.Elements.Buttons
 
         private IAlert GetCurrentAlert(int seconds)
         {
-           try
+            try
             {
                 var wait = GetWebDriverWait(seconds);
-                return wait.Until(driver => 
+                return wait.Until(driver =>
                 {
                     try
                     {

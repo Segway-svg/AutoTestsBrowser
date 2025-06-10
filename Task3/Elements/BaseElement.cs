@@ -17,11 +17,18 @@ namespace Task3.Elements
             return new WebDriverWait(DriverFactory.GetBrowser(), TimeSpan.FromSeconds(seconds));
         }
 
-        protected IWebElement FindElement(int seconds)
+        public IWebElement FindElement(int seconds)
         {
             var wait = GetWebDriverWait(seconds);
 
             return wait.Until(drv => drv.FindElement(Locator));
+        }
+
+        public List<IWebElement> FindElements(int seconds)
+        {
+            var wait = GetWebDriverWait(seconds);
+
+            return wait.Until(drv => drv.FindElements(Locator)).ToList();
         }
 
         protected bool IsDisplayed(int seconds)

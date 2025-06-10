@@ -6,6 +6,5 @@ namespace Task3.Elements.Buttons
     {
         public Button(By locator) : base(locator) { }
 
-
     }
 }
