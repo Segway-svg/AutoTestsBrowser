@@ -14,6 +14,8 @@ namespace Task3.PageObject.Pages
         private RegistationField departmentField { get; set; } = new RegistationField(By.XPath("//*[@id='department']"));
         private string frameId { get; set; } = "//*[@id='app']";
         private Button submitButton { get; set; } = new Button(By.XPath("//*[@id='submit']"));
+        private Table tableElement { get; set; } = new Table(By.XPath("//*[@class='rt-table']"));
+        private Table tableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
 
 
         public void SendKeys(TestData testData)
@@ -29,6 +31,13 @@ namespace Task3.PageObject.Pages
         public void ClickSubmit()
         {
             submitButton.Click(ConfigReader.FindElementWaitTimeout);
+        }
+
+        public TestData GetSubmittedRow()
+        {
+            var submittedRow = tableRowsElement.GetSubmittedRow(ConfigReader.FindElementWaitTimeout);
+
+            return submittedRow;
         }
     }
 }

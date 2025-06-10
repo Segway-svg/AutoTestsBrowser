@@ -41,6 +41,11 @@ namespace Task3.Tests
 
             registrationForm.ClickSubmit();
 
+            var submittedRow = registrationForm.GetSubmittedRow();
+
+            Assert.That(submittedRow.Equals(testData), "Test and Submitted data are different");
+
+            Console.ReadKey();
         }
     }
 }

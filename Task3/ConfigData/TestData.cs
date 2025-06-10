@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Task3.ConfigData
 {
-    public class TestData
+    public record class TestData
     {
         public string Name { get; set; }
         public string LastName { get; set; }
