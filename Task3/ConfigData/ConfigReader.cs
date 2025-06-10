@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 
 namespace Task3.ConfigData
 {
@@ -10,12 +11,39 @@ namespace Task3.ConfigData
         public static int FindElementWaitTimeout { get; set; }
         public static int FormWaitTimeout { get; set; }
         public static int DefaultWaitTimeout { get; set; }
+        public static string Name { get; set; }
+        public static string LastName { get; set; }
+        public static string Email { get; set; }
+        public static string Age { get; set; }
+        public static string Salary { get; set; }
+        public static string Department { get; set; }
 
-        public static void ConfigureData()
+        public static IConfigurationRoot GetConfig()
         {
             var config = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                 .AddJsonFile("appsettings.json").Build();
+
+            return config;
+        }
+
+        public static IEnumerable<TestData> GetTestDataFromJson()
+        {
+            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "appsettings.json");
+
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"JSON file not found: {path}");
+
+            var json = File.ReadAllText(path);
+
+            var root = JsonConvert.DeserializeObject<RootConfig>(json);
+
+            return root?.TestData ?? new List<TestData>();
+        }
+
+        public static void ConfigureData()
+        {
+            var config = GetConfig();
 
             var section = config.GetSection("ConfigData");
 
@@ -26,6 +54,15 @@ namespace Task3.ConfigData
             MainPageWaitTimeout = configDataJsonParsed.MainPageWaitTimeout;
             FindElementWaitTimeout = configDataJsonParsed.FindElementWaitTimeout;
             DefaultWaitTimeout = configDataJsonParsed.DefaultWaitTimeout;
+
+            var testDataJsonParsed = section.Get<TestData>();
+
+            Name = testDataJsonParsed.Name;
+            LastName = testDataJsonParsed.LastName;
+            Email = testDataJsonParsed.Email;
+            Age = testDataJsonParsed.Age;
+            Salary = testDataJsonParsed.Salary;
+            Department = testDataJsonParsed.Department;
         }
     }
 }

@@ -1,0 +1,34 @@
+﻿using OpenQA.Selenium;
+using Task3.ConfigData;
+using Task3.Elements.Buttons;
+
+namespace Task3.PageObject.Pages
+{
+    public class RegistrationForm : BasePage
+    {
+        private RegistationField nameField { get; set; } = new RegistationField(By.XPath("//*[@id='firstName']"));
+        private RegistationField lastNameField { get; set; } = new RegistationField(By.XPath("//*[@id='lastName']"));
+        private RegistationField emailField { get; set; } = new RegistationField(By.XPath("//*[@id='userEmail']"));
+        private RegistationField ageField { get; set; } = new RegistationField(By.XPath("//*[@id='age']"));
+        private RegistationField salaryField { get; set; } = new RegistationField(By.XPath("//*[@id='salary']"));
+        private RegistationField departmentField { get; set; } = new RegistationField(By.XPath("//*[@id='department']"));
+        private string frameId { get; set; } = "//*[@id='app']";
+        private Button submitButton { get; set; } = new Button(By.XPath("//*[@id='submit']"));
+
+
+        public void SendKeys(TestData testData)
+        {
+            nameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Name);
+            lastNameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.LastName);
+            emailField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Email);
+            ageField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Age);
+            salaryField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Salary);
+            departmentField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Department);
+        }
+
+        public void ClickSubmit()
+        {
+            submitButton.Click(ConfigReader.FindElementWaitTimeout);
+        }
+    }
+}
