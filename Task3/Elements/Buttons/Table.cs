@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Task3.ConfigData;
+using Task3.ConfigData.DtoObjects;
 
 namespace Task3.Elements.Buttons
 {
@@ -17,7 +17,7 @@ namespace Task3.Elements.Buttons
             var table = FindElement(seconds);
         }
 
-        public TestData GetSubmittedRow(int seconds)
+        public TestDataDto GetSubmittedRow(int seconds)
         {
             var rows = FindElements(seconds);
 
@@ -26,7 +26,7 @@ namespace Task3.Elements.Buttons
             var elements = new List<IWebElement>(testSubmitRow.FindElements(By.ClassName("rt-td")));
 
 
-            return new TestData()
+            return new TestDataDto()
             {
                 Name = elements[0].Text,
                 LastName = elements[1].Text,

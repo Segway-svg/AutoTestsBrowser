@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData;
+using Task3.ConfigData.Configuration;
+using Task3.ConfigData.DtoObjects;
 using Task3.Elements.Buttons;
 
 namespace Task3.PageObject.Pages
@@ -18,7 +19,7 @@ namespace Task3.PageObject.Pages
         private Table tableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
 
 
-        public void SendKeys(TestData testData)
+        public void SendKeys(TestDataDto testData)
         {
             nameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Name);
             lastNameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.LastName);
@@ -33,7 +34,7 @@ namespace Task3.PageObject.Pages
             submitButton.Click(ConfigReader.FindElementWaitTimeout);
         }
 
-        public TestData GetSubmittedRow()
+        public TestDataDto GetSubmittedRow()
         {
             var submittedRow = tableRowsElement.GetSubmittedRow(ConfigReader.FindElementWaitTimeout);
 

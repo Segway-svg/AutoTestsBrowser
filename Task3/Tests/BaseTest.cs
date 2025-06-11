@@ -1,4 +1,5 @@
 using Task3.ConfigData;
+using Task3.ConfigData.Configuration;
 
 namespace Task3.Tests
 {

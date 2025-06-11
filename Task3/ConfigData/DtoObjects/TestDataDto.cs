@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Task3.ConfigData
+﻿namespace Task3.ConfigData.DtoObjects
 {
-    public record class TestData
+    public record class TestDataDto
     {
         public string Name { get; set; }
         public string LastName { get; set; }

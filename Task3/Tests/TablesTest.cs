@@ -1,15 +1,16 @@
-﻿using Task3.ConfigData;
+﻿using Task3.ConfigData.Configuration;
+using Task3.ConfigData.DtoObjects;
 using Task3.PageObject.Pages;
 
 namespace Task3.Tests
 {
     public class TablesTest : BaseTest
     {
-        private static IEnumerable<TestData> GetTestDataFromJson() => ConfigReader.GetTestDataFromJson();
+        private static IEnumerable<TestDataDto> GetTestDataFromJson() => ConfigReader.GetTestDataFromJson();
 
         [Test]
         [TestCaseSource(nameof(GetTestDataFromJson))]
-        public void TestAlerts(TestData testData)
+        public void TestAlerts(TestDataDto testData)
         {
             MainPage mainPage = new MainPage();
 
@@ -29,7 +30,7 @@ namespace Task3.Tests
 
             RegistrationForm registrationForm = new RegistrationForm();
 
-            registrationForm.SendKeys(new TestData()
+            registrationForm.SendKeys(new TestDataDto()
             {
                 Name = testData.Name,
                 LastName = testData.LastName,
@@ -44,8 +45,6 @@ namespace Task3.Tests
             var submittedRow = registrationForm.GetSubmittedRow();
 
             Assert.That(submittedRow.Equals(testData), "Test and Submitted data are different");
-
-            Console.ReadKey();
         }
     }
 }

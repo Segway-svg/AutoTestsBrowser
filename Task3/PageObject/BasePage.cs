@@ -11,7 +11,7 @@ namespace Task3.PageObject
             return new WebDriverWait(DriverFactory.GetBrowser(), TimeSpan.FromSeconds(seconds));
         }
 
-        protected bool IsPageOpened(By locator, int seconds)
+        protected virtual bool IsPageOpened(By locator, int seconds)
         {
             var wait = GetWebDriverWait(seconds);
 
