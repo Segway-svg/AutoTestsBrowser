@@ -13,33 +13,5 @@ namespace Task3.PageObject.Pages
         {
             return IsPageOpened(newTabUnique, ConfigReader.FindElementWaitTimeout);
         }
-
-        //public override bool IsPageOpened(By locator, int seconds)
-        //{
-        //    var childWindows = GetWindowHandles();
-
-        //    if (childWindows.Count > 1)
-        //    {
-        //        var newTab = DriverFactory.GetBrowser().SwitchTo().Window(childWindows.LastOrDefault());
-
-        //        var newTabElement = GetElement(newTabUniqueElement, ConfigReader.FindElementWaitTimeout);
-
-        //        if (newTabElement != null)
-        //            return true;
-
-        //        return false;
-        //    }
-
-        //    return false;
-        //}
-
-        //public void CloseNewTab()
-        //{
-        //    DriverFactory.GetBrowser().Close();
-
-        //    var currentWindow = DriverFactory.GetBrowser().WindowHandles.FirstOrDefault();
-
-        //    DriverFactory.GetBrowser().SwitchTo().Window(currentWindow);
-        //}
     }
 }
