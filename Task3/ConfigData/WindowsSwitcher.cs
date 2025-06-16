@@ -21,6 +21,16 @@
             }
         }
 
+        public static void SwitchToPreviousTab()
+        {
+            var childWindows = GetWindowHandles();
+
+            if (childWindows.Count > 1)
+            {
+                var newTab = DriverFactory.GetBrowser().SwitchTo().Window(childWindows[childWindows.Count - 2]);
+            }
+        }
+
         public static void CloseNewTab()
         {
             DriverFactory.GetBrowser().Close();

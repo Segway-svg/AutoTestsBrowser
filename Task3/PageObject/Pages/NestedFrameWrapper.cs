@@ -7,8 +7,8 @@ namespace Task3.PageObject.Pages
     public class NestedFrameWrapper : BasePage
     {
         FrameWrapperElement FrameWrapperEl { get; set; } = new FrameWrapperElement(By.TagName("iframe"));
-        private string frameId { get; set; } = "frame1";
-        private string childIframeAttribute { get; set; } = "srcdoc";
+        private string FrameId { get; set; } = "frame1";
+        private string ChildIframeAttribute { get; set; } = "srcdoc";
 
 
         public string GetChildIframeText(int seconds)
@@ -17,7 +17,7 @@ namespace Task3.PageObject.Pages
 
             var el = FrameWrapperEl.FindElement(seconds);
 
-            var text = el.GetAttribute(childIframeAttribute).ToString();
+            var text = el.GetAttribute(ChildIframeAttribute).ToString();
 
             ExitFrame();
 
@@ -39,7 +39,7 @@ namespace Task3.PageObject.Pages
 
         public void EnterFrame()
         {
-            DriverFactory.GetBrowser().SwitchTo().Frame(frameId);
+            DriverFactory.GetBrowser().SwitchTo().Frame(FrameId);
 
         }
 

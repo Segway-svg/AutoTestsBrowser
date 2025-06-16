@@ -12,12 +12,12 @@ namespace Task3.PageObject.Pages
     public class FramesWrapper : BasePage
     {
         FrameWrapperElement FrameWrapperEl { get; set; } = new FrameWrapperElement(By.XPath("//*[@id='sampleHeading']"));
-        private string bigFrameId { get; set; } = "frame1";
-        private string smallFrameId { get; set; } = "frame2";
+        private string BigFrameId { get; set; } = "frame1";
+        private string SmallFrameId { get; set; } = "frame2";
 
         public string GetBigFrameTextPair(int seconds)
         {
-            EnterFrame(bigFrameId);
+            EnterFrame(BigFrameId);
 
             var text = FrameWrapperEl.FindElement(seconds).Text;
 
@@ -28,7 +28,7 @@ namespace Task3.PageObject.Pages
 
         public string GetSmallFrameTextPair(int seconds)
         {
-            EnterFrame(smallFrameId);
+            EnterFrame(SmallFrameId);
 
             var text = FrameWrapperEl.FindElement(seconds).Text;
 

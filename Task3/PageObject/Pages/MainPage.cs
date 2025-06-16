@@ -6,25 +6,25 @@ namespace Task3.PageObject.Pages
 {
     public class MainPage : BasePage
     {
-        private By mainPageUniqueElement => By.XPath("//*[@class='category-cards']");
+        private By MainPageUniqueElement => By.XPath("//*[@class='category-cards']");
 
-        private Button alertsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@fill-rule='evenodd']"));
-        private Button elementsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@viewBox='0 0 448 512']"));
+        private Button AlertsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@fill-rule='evenodd']"));
+        private Button ElementsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@viewBox='0 0 448 512']"));
 
 
         public bool IsMainPageOpened()
         {
-            return IsPageOpened(mainPageUniqueElement, ConfigReader.MainPageWaitTimeout);
+            return IsPageOpened(MainPageUniqueElement, ConfigReader.MainPageWaitTimeout);
         }
 
         public void ClickAlertsButton()
         {
-            alertsButton.Click(ConfigReader.MainPageWaitTimeout);
+            AlertsButton.Click(ConfigReader.MainPageWaitTimeout);
         }
 
         public void ClickElementsButton()
         {
-            elementsButton.Click(ConfigReader.MainPageWaitTimeout);
+            ElementsButton.Click(ConfigReader.MainPageWaitTimeout);
         }
     }
 }

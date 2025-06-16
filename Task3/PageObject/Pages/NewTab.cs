@@ -7,11 +7,11 @@ namespace Task3.PageObject.Pages
 {
     public class NewTab : BasePage
     {
-        private By newTabUnique => By.XPath("//*[@id='sampleHeading']");
+        private By NewTabUnique => By.XPath("//*[@id='sampleHeading']");
 
         public bool IsNewTabOpened()
         {
-            return IsPageOpened(newTabUnique, ConfigReader.FindElementWaitTimeout);
+            return IsPageOpened(NewTabUnique, ConfigReader.FindElementWaitTimeout);
         }
     }
 }

@@ -7,36 +7,36 @@ namespace Task3.PageObject.Pages
 {
     public class RegistrationForm : BasePage
     {
-        private RegistationField nameField { get; set; } = new RegistationField(By.XPath("//*[@id='firstName']"));
-        private RegistationField lastNameField { get; set; } = new RegistationField(By.XPath("//*[@id='lastName']"));
-        private RegistationField emailField { get; set; } = new RegistationField(By.XPath("//*[@id='userEmail']"));
-        private RegistationField ageField { get; set; } = new RegistationField(By.XPath("//*[@id='age']"));
-        private RegistationField salaryField { get; set; } = new RegistationField(By.XPath("//*[@id='salary']"));
-        private RegistationField departmentField { get; set; } = new RegistationField(By.XPath("//*[@id='department']"));
-        private string frameId { get; set; } = "//*[@id='app']";
-        private Button submitButton { get; set; } = new Button(By.XPath("//*[@id='submit']"));
-        private Table tableElement { get; set; } = new Table(By.XPath("//*[@class='rt-table']"));
-        private Table tableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
+        private RegistationField NameField { get; set; } = new RegistationField(By.XPath("//*[@id='firstName']"));
+        private RegistationField LastNameField { get; set; } = new RegistationField(By.XPath("//*[@id='lastName']"));
+        private RegistationField EmailField { get; set; } = new RegistationField(By.XPath("//*[@id='userEmail']"));
+        private RegistationField AgeField { get; set; } = new RegistationField(By.XPath("//*[@id='age']"));
+        private RegistationField SalaryField { get; set; } = new RegistationField(By.XPath("//*[@id='salary']"));
+        private RegistationField DepartmentField { get; set; } = new RegistationField(By.XPath("//*[@id='department']"));
+        private string FrameId { get; set; } = "//*[@id='app']";
+        private Button SubmitButton { get; set; } = new Button(By.XPath("//*[@id='submit']"));
+        private Table TableElement { get; set; } = new Table(By.XPath("//*[@class='rt-table']"));
+        private Table TableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
 
 
         public void SendKeys(TestDataDto testData)
         {
-            nameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Name);
-            lastNameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.LastName);
-            emailField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Email);
-            ageField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Age);
-            salaryField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Salary);
-            departmentField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Department);
+            NameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Name);
+            LastNameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.LastName);
+            EmailField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Email);
+            AgeField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Age);
+            SalaryField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Salary);
+            DepartmentField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Department);
         }
 
         public void ClickSubmit()
         {
-            submitButton.Click(ConfigReader.FindElementWaitTimeout);
+            SubmitButton.Click(ConfigReader.FindElementWaitTimeout);
         }
 
         public TestDataDto GetSubmittedRow()
         {
-            var submittedRow = tableRowsElement.GetSubmittedRow(ConfigReader.FindElementWaitTimeout);
+            var submittedRow = TableRowsElement.GetSubmittedRow(ConfigReader.FindElementWaitTimeout);
 
             return submittedRow;
         }

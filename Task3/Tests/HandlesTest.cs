@@ -33,6 +33,22 @@ namespace Task3.Tests
 
             Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
 
+            elementsPage.ClickElementsTab();
+
+            Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
+
+            elementsPage.ClickLinksTab();
+            elementsPage.ClickHomeLink();
+
+            WindowsSwitcher.SwitchToNewTab();
+
+            MainPage newMainPage = new MainPage();
+
+            newMainPage.IsMainPageOpened();
+
+            WindowsSwitcher.SwitchToPreviousTab();
+
+            Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
         }
     }
 }
