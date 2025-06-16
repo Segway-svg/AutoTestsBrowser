@@ -1,4 +1,5 @@
 ﻿using OpenQA.Selenium;
+using Task3.ConfigData.Logger;
 
 namespace Task3.Elements.Buttons
 {
@@ -19,12 +20,14 @@ namespace Task3.Elements.Buttons
                     }
                     catch (NoAlertPresentException)
                     {
+                        FileLogger.Log("Ошибка переключения вкладки");
                         return null;
                     }
                 });
             }
             catch (WebDriverTimeoutException)
             {
+                FileLogger.Log("Ошибка, не найдена текущая вкладка");
                 return null;
             }
         }
@@ -39,6 +42,7 @@ namespace Task3.Elements.Buttons
             }
             catch (NoAlertPresentException)
             {
+                FileLogger.Log("Не найден текст");
                 return string.Empty;
             }
         }
@@ -52,7 +56,10 @@ namespace Task3.Elements.Buttons
         public bool IsPresent(int seconds)
         {
             if (GetCurrentAlert(seconds) == null)
+            {
+                FileLogger.Log("Не найден элемент");
                 return false;
+            }
 
             return true;
         }

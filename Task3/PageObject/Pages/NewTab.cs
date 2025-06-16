@@ -7,16 +7,11 @@ namespace Task3.PageObject.Pages
 {
     public class NewTab : BasePage
     {
-        private TextBlock newTabUnique => new TextBlock(By.XPath("//*[@id=\"sampleHeading\"]"));
+        private By newTabUnique => By.XPath("//*[@id='sampleHeading']");
 
-        public bool IsPageOpened()
+        public bool IsNewTabOpened()
         {
-            var newTabElement = newTabUnique.FindElement(ConfigReader.FindElementWaitTimeout);
-
-            if (newTabElement != null)
-                return true;
-
-            return false;
+            return IsPageOpened(newTabUnique, ConfigReader.FindElementWaitTimeout);
         }
 
         //public override bool IsPageOpened(By locator, int seconds)

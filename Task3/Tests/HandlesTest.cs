@@ -27,13 +27,12 @@ namespace Task3.Tests
 
             NewTab newTab = new NewTab();
 
-            Assert.That(newTab.IsPageOpened(), "New Tab did not open");
+            Assert.That(newTab.IsNewTabOpened(), "New Tab did not open");
 
             WindowsSwitcher.CloseNewTab();
 
             Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
 
-            FileLogger.Log($"TestLogger");
         }
     }
 }

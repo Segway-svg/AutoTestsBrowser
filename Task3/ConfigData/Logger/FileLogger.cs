@@ -15,8 +15,7 @@
         {
             try
             {
-                File.AppendAllText(_logFilePath,
-                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} - {message}{Environment.NewLine}");
+                Console.WriteLine(message);
             }
             catch (Exception ex)
             {

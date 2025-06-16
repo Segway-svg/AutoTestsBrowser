@@ -1,6 +1,7 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using Task3.ConfigData;
+using Task3.ConfigData.Logger;
 
 namespace Task3.Elements
 {
@@ -39,6 +40,7 @@ namespace Task3.Elements
             }
             catch
             {
+                FileLogger.Log("Элемент не отображается");
                 return false;
             }
         }
