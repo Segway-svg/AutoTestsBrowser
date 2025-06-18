@@ -39,13 +39,13 @@ namespace Task3.PageObject.Pages
 
         public void EnterFrame(string frameId)
         {
-            DriverFactory.GetBrowser().SwitchTo().Frame(frameId);
+            DriverFactory.GetInstance().SwitchTo().Frame(frameId);
 
         }
 
         public void ExitFrame()
         {
-            DriverFactory.GetBrowser().SwitchTo().DefaultContent();
+            DriverFactory.GetInstance().SwitchTo().DefaultContent();
         }
     }
 }

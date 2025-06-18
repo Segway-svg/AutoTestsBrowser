@@ -4,9 +4,9 @@
     {
         private static List<string> GetWindowHandles()
         {
-            var curWindow = DriverFactory.GetBrowser().CurrentWindowHandle;
+            var curWindow = DriverFactory.GetInstance().CurrentWindowHandle;
 
-            var childWindows = DriverFactory.GetBrowser().WindowHandles;
+            var childWindows = DriverFactory.GetInstance().WindowHandles;
 
             return childWindows.ToList();
         }
@@ -17,7 +17,7 @@
 
             if (childWindows.Count > 1)
             {
-                var newTab = DriverFactory.GetBrowser().SwitchTo().Window(childWindows.LastOrDefault());
+                var newTab = DriverFactory.GetInstance().SwitchTo().Window(childWindows.LastOrDefault());
             }
         }
 
@@ -27,17 +27,17 @@
 
             if (childWindows.Count > 1)
             {
-                var newTab = DriverFactory.GetBrowser().SwitchTo().Window(childWindows[childWindows.Count - 2]);
+                var newTab = DriverFactory.GetInstance().SwitchTo().Window(childWindows[childWindows.Count - 2]);
             }
         }
 
         public static void CloseNewTab()
         {
-            DriverFactory.GetBrowser().Close();
+            DriverFactory.GetInstance().Close();
 
-            var currentWindow = DriverFactory.GetBrowser().WindowHandles.FirstOrDefault();
+            var currentWindow = DriverFactory.GetInstance().WindowHandles.FirstOrDefault();
 
-            DriverFactory.GetBrowser().SwitchTo().Window(currentWindow);
+            DriverFactory.GetInstance().SwitchTo().Window(currentWindow);
         }
     }
 }

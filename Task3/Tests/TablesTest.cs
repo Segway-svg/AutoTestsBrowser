@@ -30,15 +30,7 @@ namespace Task3.Tests
 
             RegistrationForm registrationForm = new RegistrationForm();
 
-            registrationForm.SendKeys(new TestDataDto()
-            {
-                Name = testData.Name,
-                LastName = testData.LastName,
-                Email = testData.Email,
-                Age = testData.Age,
-                Department = testData.Department,
-                Salary = testData.Salary,
-            });
+            registrationForm.FillTable(testData);
 
             registrationForm.ClickSubmit();
 

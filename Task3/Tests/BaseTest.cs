@@ -10,14 +10,14 @@ namespace Task3.Tests
         {
             ConfigReader.ConfigureData();
 
-            DriverFactory.GetBrowser(ConfigReader.Browser);
+            DriverFactory.GetInstance();
 
             if (ConfigReader.Url == null)
                 Assert.Fail("Incorrect steam url in appsettings.json");
 
-            DriverFactory.GetBrowser().Navigate().GoToUrl(ConfigReader.Url);
+            DriverFactory.GetInstance().Navigate().GoToUrl(ConfigReader.Url);
 
-            DriverFactory.GetBrowser().Manage().Window.Maximize();
+            DriverFactory.GetInstance().Manage().Window.Maximize();
         }
 
         [TearDown]

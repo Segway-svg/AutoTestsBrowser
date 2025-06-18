@@ -28,7 +28,7 @@ namespace Task3.PageObject.Pages
         {
             EnterFrame();
 
-            var bodyText = DriverFactory.GetBrowser()
+            var bodyText = DriverFactory.GetInstance()
                 .FindElement(By.TagName("body"))
                 .Text;
 
@@ -39,13 +39,13 @@ namespace Task3.PageObject.Pages
 
         public void EnterFrame()
         {
-            DriverFactory.GetBrowser().SwitchTo().Frame(FrameId);
+            DriverFactory.GetInstance().SwitchTo().Frame(FrameId);
 
         }
 
         public void ExitFrame()
         {
-            DriverFactory.GetBrowser().SwitchTo().DefaultContent();
+            DriverFactory.GetInstance().SwitchTo().DefaultContent();
         }
     }
 }

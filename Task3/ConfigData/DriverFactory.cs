@@ -1,74 +1,48 @@
 using OpenQA.Selenium;
+using OpenQA.Selenium.BiDi.Communication;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Firefox;
+using Task3.ConfigData.Configuration;
+using Task3.Tests;
 
 namespace Task3.ConfigData
 {
     public static class DriverFactory
     {
-        private static ChromeDriver ChromeInstance { get; set; }
-        private static FirefoxDriver FirefoxInstance { get; set; }
-
-        public static IWebDriver GetBrowser(string browser = "")
+        private static IWebDriver _driver;
+        public static IWebDriver GetInstance()
         {
-            if (ChromeInstance != null) return ChromeInstance;
-            else if (FirefoxInstance != null) return FirefoxInstance;
+            var browser = ConfigReader.Browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
 
-            browser = browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
-
-            switch (browser)
+            if (_driver == null)
             {
-                case "chrome":
-                    return (ChromeDriver)GetChromeInstance();
-                case "firefox":
-                    return GetFirefoxInstance();
-                default:
-                    throw new ArgumentException("Unsupported browser type");
+                switch (browser)
+                {
+                    case "chrome":
+                        var chromeOptions = new ChromeOptions();
+                        chromeOptions.AddArgument("--incognito");
+                        chromeOptions.AddArgument("--lang=en-US");
+                        _driver = new ChromeDriver(chromeOptions);
+                        break;
+                    case "firefox":
+                        var fireFoxOptions = new FirefoxOptions();
+                        fireFoxOptions.AddArgument("-private");
+                        fireFoxOptions.SetPreference("intl.accept_languages", "en-US");
+                        _driver = new FirefoxDriver(fireFoxOptions);
+                        break;
+                    default:
+                        throw new ArgumentException($"Unsupported browser type: {ConfigReader.Browser}");
+                }
             }
-        }
-
-        private static IWebDriver GetChromeInstance()
-        {
-            if (ChromeInstance == null)
-            {
-                var options = new ChromeOptions();
-
-                options.AddArgument("--incognito");
-                options.AddArgument("--lang=en-US");
-
-                ChromeInstance = new ChromeDriver(options);
-            }
-
-            return ChromeInstance;
-        }
-
-        private static IWebDriver GetFirefoxInstance()
-        {
-            if (FirefoxInstance == null)
-            {
-                var options = new FirefoxOptions();
-
-                options.AddArgument("-private");
-                options.SetPreference("intl.accept_languages", "en-US");
-
-                FirefoxInstance = new FirefoxDriver(options);
-            }
-
-            return FirefoxInstance;
+            return _driver;
         }
 
         public static void ClearInstance()
         {
-            if (ChromeInstance != null)
+            if (_driver != null)
             {
-                GetChromeInstance().Quit();
-                ChromeInstance = null;
-            }
-
-            if (FirefoxInstance != null)
-            {
-                GetFirefoxInstance().Quit();
-                FirefoxInstance = null;
+                GetInstance().Quit();
+                _driver = null;
             }
         }
     }

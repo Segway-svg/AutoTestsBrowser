@@ -7,7 +7,7 @@ namespace Task3.Elements.Buttons
     {
         public RegistationField(By locator) : base(locator) { }
 
-        public void SendKeys(int seconds, string text)
+        public void FillIn(int seconds, string text)
         {
             var element = FindElement(seconds);
 

@@ -35,7 +35,7 @@ namespace Task3.Tests
             
             alertsFrameWindowPage.ClickAlertOk();
 
-            var resultText = alertsFrameWindowPage.GetEnteredTextResult().Replace("You entered ", "");
+            var resultText = alertsFrameWindowPage.GetEnteredTextResult();
 
             Assert.That(enteredText == resultText, "Texts are different");
         }

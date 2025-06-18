@@ -17,6 +17,7 @@ namespace Task3.PageObject.Pages
         private Button ConfirmButton => new Button(By.XPath("//*[@id='confirmButton']"));
         private Alert AlertForm { get; set; } = new Alert();
         private Alert AlertTextForm { get; set; } = new Alert();
+        private const string YouEnteredStr = "You entered ";
 
         public bool IsAlertsFrameWindowPageOpened()
         {
@@ -97,7 +98,7 @@ namespace Task3.PageObject.Pages
 
         public string GetEnteredTextResult()
         {
-            return PromptResultTextElement.GetText(ConfigReader.DefaultWaitTimeout);
+            return PromptResultTextElement.GetText(ConfigReader.DefaultWaitTimeout).Replace(YouEnteredStr, "");
         }
 
         public string GetFrameWrapperText()

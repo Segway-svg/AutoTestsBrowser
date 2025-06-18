@@ -15,7 +15,7 @@ namespace Task3.Elements
 
         protected WebDriverWait GetWebDriverWait(int seconds)
         {
-            return new WebDriverWait(DriverFactory.GetBrowser(), TimeSpan.FromSeconds(seconds));
+            return new WebDriverWait(DriverFactory.GetInstance(), TimeSpan.FromSeconds(seconds));
         }
 
         public IWebElement FindElement(int seconds)

@@ -19,14 +19,14 @@ namespace Task3.PageObject.Pages
         private Table TableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
 
 
-        public void SendKeys(TestDataDto testData)
+        public void FillTable(TestDataDto testData)
         {
-            NameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Name);
-            LastNameField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.LastName);
-            EmailField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Email);
-            AgeField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Age);
-            SalaryField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Salary);
-            DepartmentField.SendKeys(ConfigReader.FindElementWaitTimeout, testData.Department);
+            NameField.FillIn(ConfigReader.FindElementWaitTimeout, testData.Name);
+            LastNameField.FillIn(ConfigReader.FindElementWaitTimeout, testData.LastName);
+            EmailField.FillIn(ConfigReader.FindElementWaitTimeout, testData.Email);
+            AgeField.FillIn(ConfigReader.FindElementWaitTimeout, testData.Age);
+            SalaryField.FillIn(ConfigReader.FindElementWaitTimeout, testData.Salary);
+            DepartmentField.FillIn(ConfigReader.FindElementWaitTimeout, testData.Department);
         }
 
         public void ClickSubmit()
