@@ -1,4 +1,5 @@
 ﻿using OpenQA.Selenium;
+using Task3.ConfigData;
 using Task3.ConfigData.Logger;
 
 namespace Task3.Elements.Buttons
@@ -11,7 +12,7 @@ namespace Task3.Elements.Buttons
         {
             try
             {
-                var wait = GetWebDriverWait(seconds);
+                var wait = WaitUtils.GetWebDriverWait(seconds);
                 return wait.Until(driver =>
                 {
                     try
