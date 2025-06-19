@@ -9,15 +9,13 @@ namespace Task3.Tests
         [SetUp]
         public void Setup()
         {
-            ConfigDataReader.GetConfig();
-
-            if (ConfigDataReader.ConfigData.Url == null)
+            if (ConfigManager.AppConfig.Url == null)
                 Assert.Fail("Incorrect steam url in ConfigData.json");
 
-            DriverFactory.GetInstance().Navigate().GoToUrl(ConfigDataReader.ConfigData.Url);
+            DriverFactory.GetInstance().Navigate().GoToUrl(ConfigManager.AppConfig.Url);
             DriverFactory.GetInstance().Manage().Window.Maximize();
 
-            FileLogger.Initialize(ConfigDataReader.ConfigData.LogFilePath);
+            FileLogger.Initialize(ConfigManager.AppConfig.LogFilePath);
         }
 
         [TearDown]

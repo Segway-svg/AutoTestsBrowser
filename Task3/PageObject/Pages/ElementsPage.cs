@@ -9,9 +9,10 @@ namespace Task3.PageObject.Pages
         public ElementsPage() 
         {
             UniquePageLocator = By.XPath("//*[@id='RightSide_Advertisement']");
+            Name = nameof(ElementsPage);
         }
 
-        private By ElementsWebTablesPageUniqueElement => By.XPath("//*[@id='searchBox']");
+        private TextBlock ElementsWebTablesPageUniqueElement => new TextBlock(By.XPath("//*[@id='searchBox']"));
 
         private Button AddButton => new Button(By.XPath("//*[@id='addNewRecordButton']"));
 
@@ -19,10 +20,10 @@ namespace Task3.PageObject.Pages
 
         private Button HomeLink => new Button(By.XPath("//*[@id='simpleLink']"));
 
-        //public bool IsElementsWebTablesPageOpened()
-        //{
-        //    return IsPageOpened(ElementsWebTablesPageUniqueElement, ConfigDataReader.ConfigData.FindElementWaitTimeout);
-        //}
+        public bool IsElementsWebTablesDisplayed()
+        {
+            return ElementsWebTablesPageUniqueElement.IsDisplayed();
+        }
 
         public void ClickAddButton()
         {

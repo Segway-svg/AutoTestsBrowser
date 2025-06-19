@@ -55,18 +55,5 @@ namespace Task3.ConfigData
 
             return frame1Wrapper.GetParentFrameText().Replace("<p>", "").Replace("</p>", "");
         }
-
-        public static List<string> GetFrameTexts()
-        {
-            List<string> frameTexts = new List<string>();
-
-            var bigTextList = GetBigFrameTextPair();
-            var smallTextList = GetSmallFrameTextPair();
-
-            frameTexts.Add(bigTextList);
-            frameTexts.Add(smallTextList);
-
-            return frameTexts;
-        }
     }
 }

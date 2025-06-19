@@ -1,18 +1,18 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData.Configuration;
 using Task3.Elements.Buttons;
 
 namespace Task3.PageObject.Pages
 {
     public class MainPage : BasePage
     {
-        public MainPage() 
+        public MainPage()
         {
             UniquePageLocator = By.XPath("//*[@class='category-cards']");
+            Name = nameof(MainPage);
         }
 
-        private Button AlertsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@fill-rule='evenodd']"));
-        private Button ElementsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and *//@viewBox='0 0 448 512']"));
+        private Button AlertsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and contains(*//text(), 'Alerts, Frame & Windows')]"));
+        private Button ElementsButton => new Button(By.XPath("//*[@class='card mt-4 top-card' and contains(*//text(), 'Elements')]"));
 
         public void ClickAlertsButton()
         {

@@ -21,20 +21,25 @@ namespace Task3.Tests
 
             alertsFrameWindowPage.ClickAlertsTab();
             alertsFrameWindowPage.ClickAlertsClickMeButton();
-            Assert.That(AlertUtil.GetText() == TestDataReader.TestData.ClickedAButton, "AlertsFrame was clicked");
+
+            Assert.That(AlertUtil.GetText() == ConfigManager.TestData.ClickedAButton, "AlertsFrame was clicked");
+            
             AlertUtil.ClickOk();
 
-
-            Assert.That(alertsFrameWindowPage.IsAlertClosed(), "Alerts from did not open");
+            Assert.That(!AlertUtil.IsPresent(), "Alerts from did not open");
 
             alertsFrameWindowPage.ClickConfirmButton();
+
             AlertUtil.ClickOk();
-            alertsFrameWindowPage.IsConfirmAlertClicked("You selected Ok");
+
+            Assert.That(alertsFrameWindowPage.IsConfirmAlertClicked(ConfigManager.TestData.SelectedOk), "Confirm Alert Clicked");
+
             alertsFrameWindowPage.ClickPromptButton();
 
-            Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened("Please enter your name"), "Can't open Alert Text to Enter Form");
+            Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened(ConfigManager.TestData.PlsEnterName), "Can't open Alert Text to Enter Form");
 
             var inputText = Guid.NewGuid().ToString();
+
             AlertUtil.SendKeys(inputText);
             
             AlertUtil.ClickOk();

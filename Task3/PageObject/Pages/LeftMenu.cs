@@ -8,6 +8,7 @@ namespace Task3.PageObject.Pages
         public LeftMenu()
         {
             UniquePageLocator = By.XPath("//*[@class='element-list collapse show']");
+            Name = nameof(LeftMenu);
         }
 
         private Button WebTablesTabButton => new Button(By.XPath("//*[@id='item-3']//*[@class='text' and text()='Web Tables']"));

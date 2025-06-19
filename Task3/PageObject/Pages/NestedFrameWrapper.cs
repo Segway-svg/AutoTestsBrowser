@@ -6,6 +6,10 @@ namespace Task3.PageObject.Pages
 {
     public class NestedFrameWrapper : BasePage
     {
+        public NestedFrameWrapper() 
+        { 
+            Name = nameof(NestedFrameWrapper);
+        }
         TextBlock FrameWrapperEl { get; set; } = new TextBlock(By.TagName("iframe"));
         private string FrameId { get; set; } = "frame1";
         private string ChildIframeAttribute { get; set; } = "srcdoc";

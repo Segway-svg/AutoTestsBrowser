@@ -15,19 +15,19 @@ namespace Task3.Elements
 
         protected IWebElement FindElement()
         {
-            var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.FindElementWaitTimeout);
+            var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.FindElementWaitTimeout);
 
             return wait.Until(drv => drv.FindElement(Locator));
         }
 
         protected List<IWebElement> FindElements()
         {
-            var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.FindElementWaitTimeout);
+            var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.FindElementWaitTimeout);
 
             return wait.Until(drv => drv.FindElements(Locator)).ToList();
         }
 
-        protected bool IsDisplayed()
+        public bool IsDisplayed()
         {
             try
             {

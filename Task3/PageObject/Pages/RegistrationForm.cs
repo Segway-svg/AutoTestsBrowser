@@ -1,5 +1,4 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData.Configuration;
 using Task3.ConfigData.DtoObjects.TestData;
 using Task3.Elements.Buttons;
 
@@ -7,6 +6,10 @@ namespace Task3.PageObject.Pages
 {
     public class RegistrationForm : BasePage
     {
+        public RegistrationForm()
+        {
+            Name = nameof(RegistrationForm);
+        }
         private InputField NameField { get; set; } = new InputField(By.XPath("//*[@id='firstName']"));
         private InputField LastNameField { get; set; } = new InputField(By.XPath("//*[@id='lastName']"));
         private InputField EmailField { get; set; } = new InputField(By.XPath("//*[@id='userEmail']"));
@@ -17,7 +20,6 @@ namespace Task3.PageObject.Pages
         private Button SubmitButton { get; set; } = new Button(By.XPath("//*[@id='submit']"));
         private Table TableElement { get; set; } = new Table(By.XPath("//*[@class='rt-table']"));
         private Table TableRowsElement { get; set; } = new Table(By.XPath("//*[@class='rt-tr -even' or @class='rt-tr -odd']"));
-
 
         public void FillTable(InputInfo inputInfo)
         {

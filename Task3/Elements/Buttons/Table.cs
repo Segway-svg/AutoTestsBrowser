@@ -27,7 +27,6 @@ namespace Task3.Elements.Buttons
 
             var elements = new List<IWebElement>(testSubmitRow.FindElements(By.ClassName(rttd)));
 
-
             return new InputInfo()
             {
                 Name = elements[0].Text,

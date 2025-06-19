@@ -6,11 +6,13 @@ namespace Task3.ConfigData
 {
     public static class AlertUtil
     {
-        private static IAlert GetCurrentAlert()
+        private const string Name = nameof(AlertUtil);
+
+        private static IAlert SwitchToAlert()
         {
             try
             {
-                var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.DefaultWaitTimeout);
+                var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.DefaultWaitTimeout);
                 return wait.Until(driver =>
                 {
                     try
@@ -19,14 +21,14 @@ namespace Task3.ConfigData
                     }
                     catch (NoAlertPresentException)
                     {
-                        FileLogger.Log("Ошибка переключения вкладки");
+                        FileLogger.Log($"Класс: {Name}, Ошибка переключения вкладки");
                         return null;
                     }
                 });
             }
             catch (WebDriverTimeoutException)
             {
-                FileLogger.Log("Ошибка, не найдена текущая вкладка");
+                FileLogger.Log($"Класс: {Name}, Ошибка, не найдена текущая вкладка");
                 return null;
             }
         }
@@ -35,28 +37,28 @@ namespace Task3.ConfigData
         {
             try
             {
-                var alert = GetCurrentAlert();
+                var alert = SwitchToAlert();
 
                 return alert.Text;
             }
             catch (NoAlertPresentException)
             {
-                FileLogger.Log("Не найден текст");
+                FileLogger.Log($"Класс: {Name}, Не найден текст");
                 return string.Empty;
             }
         }
 
         public static void ClickOk()
         {
-            var alert = GetCurrentAlert();
+            var alert = SwitchToAlert();
             alert.Accept();
         }
 
         public static bool IsPresent()
         {
-            if (GetCurrentAlert() == null)
+            if (SwitchToAlert() == null)
             {
-                FileLogger.Log("Не найден элемент");
+                FileLogger.Log($"Класс: {Name}, Не найден элемент");
                 return false;
             }
 
@@ -65,7 +67,7 @@ namespace Task3.ConfigData
 
         public static void SendKeys(string text)
         {
-            var alert = GetCurrentAlert();
+            var alert = SwitchToAlert();
 
             alert.SendKeys(text);
         }

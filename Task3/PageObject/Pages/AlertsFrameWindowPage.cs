@@ -10,7 +10,7 @@ namespace Task3.PageObject.Pages
         public AlertsFrameWindowPage() 
         {
             UniquePageLocator = By.XPath("//*[@id='app']//*[@class='left-pannel']");
-
+            Name = nameof(AlertsFrameWindowPage);
         }
 
         private TextBlock ConfirmTextElement => new TextBlock(By.XPath("//*[@id='confirmResult']"));
@@ -52,11 +52,6 @@ namespace Task3.PageObject.Pages
         public void ClickPromptButton()
         {
             PromptButton.Click();
-        }
-
-        public bool IsAlertClosed()
-        {
-            return !AlertUtil.IsPresent();
         }
 
         public bool IsConfirmAlertClicked(string selectedOkCheck)

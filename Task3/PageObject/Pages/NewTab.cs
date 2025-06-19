@@ -8,6 +8,7 @@ namespace Task3.PageObject.Pages
         public NewTab() 
         {
             UniquePageLocator = By.XPath("//*[@id='sampleHeading']");
+            Name = nameof(NewTab);
         }
     }
 }

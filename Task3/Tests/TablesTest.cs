@@ -6,7 +6,7 @@ namespace Task3.Tests
 {
     public class TablesTest : BaseTest
     {
-        private static IEnumerable<InputInfo> GetTestDataFromJson() => TestDataReader.TestData.InputInfo;
+        private static IEnumerable<InputInfo> GetTestDataFromJson() => ConfigManager.TestData.InputInfo;
 
         [Test]
         [TestCaseSource(nameof(GetTestDataFromJson))]
@@ -20,13 +20,13 @@ namespace Task3.Tests
 
             ElementsPage elementsPage = new ElementsPage();
 
-            //Assert.That(elementsPage.IsElementsPageOpened(), "ElementsPage did not open");
+            Assert.That(elementsPage.IsPageOpened(), "ElementsPage did not open");
 
             LeftMenu leftMenu = new LeftMenu();
 
             leftMenu.ClickWebTablesButton();
 
-            //Assert.That(elementsPage.IsElementsWebTablesPageOpened(), "ElementsWebTablesPage did not open");
+            Assert.That(elementsPage.IsElementsWebTablesDisplayed(), "ElementsWebTablesPage did not open");
 
             elementsPage.ClickAddButton();
 

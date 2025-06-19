@@ -6,5 +6,7 @@
         public string ChildFrame { get; set; }
         public string ParentFrame { get; set; }
         public string ClickedAButton { get; set; }
+        public string SelectedOk { get; set; }
+        public string PlsEnterName { get; set; }
     }
 }

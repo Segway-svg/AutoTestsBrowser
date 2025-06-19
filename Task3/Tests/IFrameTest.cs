@@ -24,15 +24,13 @@ namespace Task3.Tests
             var childIframeText = FrameUtils.GetFrameWrapperText();
             var parentFrameText = FrameUtils.GetParentFrameText();
 
-            Assert.That(childIframeText == "Child Iframe", "Incorrect ChildIframeText");
-            Assert.That(parentFrameText == "Parent frame", "Incorrect ParentFrameText");
+            Assert.That(childIframeText == ConfigManager.TestData.ChildFrame, "Incorrect ChildIframeText");
+            Assert.That(parentFrameText == ConfigManager.TestData.ParentFrame, "Incorrect ParentFrameText");
 
             alertsFrameWindowPage.ClickFramesTab();
 
-            var textList = FrameUtils.GetFrameTexts();
-
-            var bigFrameText = textList[0];
-            var smallFrameText = textList[1];
+            var smallFrameText = FrameUtils.GetSmallFrameTextPair();
+            var bigFrameText = FrameUtils.GetBigFrameTextPair();
 
             Assert.That(bigFrameText == smallFrameText, "Different texts");
         }
