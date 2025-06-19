@@ -18,5 +18,6 @@
     }
   ],
   "ChildFrame": "Child Iframe",
-  "ParentFrame": "Parent frame"
+  "ParentFrame": "Parent frame",
+  "ClickedAButton": "You clicked a button",
 }

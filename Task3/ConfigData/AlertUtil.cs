@@ -1,15 +1,12 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData;
 using Task3.ConfigData.Configuration;
 using Task3.ConfigData.Logger;
 
-namespace Task3.Elements.Buttons
+namespace Task3.ConfigData
 {
-    public class Alert : BaseElement
+    public static class AlertUtil
     {
-        public Alert() : base(null) { }
-
-        private IAlert GetCurrentAlert()
+        private static IAlert GetCurrentAlert()
         {
             try
             {
@@ -34,7 +31,7 @@ namespace Task3.Elements.Buttons
             }
         }
 
-        public override string GetText()
+        public static string GetText()
         {
             try
             {
@@ -49,13 +46,13 @@ namespace Task3.Elements.Buttons
             }
         }
 
-        public void ClickOk()
+        public static void ClickOk()
         {
             var alert = GetCurrentAlert();
             alert.Accept();
         }
 
-        public bool IsPresent()
+        public static bool IsPresent()
         {
             if (GetCurrentAlert() == null)
             {
@@ -66,15 +63,11 @@ namespace Task3.Elements.Buttons
             return true;
         }
 
-        public string EnterText()
+        public static void SendKeys(string text)
         {
-            var guid = Guid.NewGuid().ToString();
-
             var alert = GetCurrentAlert();
 
-            alert.SendKeys(guid);
-
-            return guid;
+            alert.SendKeys(text);
         }
     }
 }

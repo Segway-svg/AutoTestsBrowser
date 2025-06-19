@@ -1,4 +1,5 @@
 ﻿using OpenQA.Selenium;
+using Task3.ConfigData;
 using Task3.ConfigData.Configuration;
 using Task3.Elements.Buttons;
 
@@ -20,8 +21,7 @@ namespace Task3.PageObject.Pages
         private Button PromptButton => new Button(By.XPath("//*[@id='promtButton']"));
         private Button AlertsClickMeButton => new Button(By.XPath("//*[@id='alertButton']"));
         private Button ConfirmButton => new Button(By.XPath("//*[@id='confirmButton']"));
-        private Alert AlertForm { get; set; } = new Alert();
-        private Alert AlertTextForm { get; set; } = new Alert();
+        
         private const string YouEnteredStr = "You entered ";
 
         public void ClickAlertsTab()
@@ -54,46 +54,25 @@ namespace Task3.PageObject.Pages
             PromptButton.Click();
         }
 
-        public bool IsAlertsFormClicked()
-        {
-            var alertText = AlertForm.GetText();
-
-            return alertText == "You clicked a button";
-        }
-
-        public void ClickAlertOk()
-        {
-            AlertForm.ClickOk();
-        }
-
-        public void ClickConfirmAlert()
-        {
-            AlertForm.ClickOk();
-        }
-
         public bool IsAlertClosed()
         {
-            return !AlertForm.IsPresent();
+            return !AlertUtil.IsPresent();
         }
 
-        public bool IsConfirmAlertClicked()
+        public bool IsConfirmAlertClicked(string selectedOkCheck)
         {
-            if (ConfirmTextElement.GetText() == "You selected Ok")
+            if (ConfirmTextElement.GetText() == selectedOkCheck)
                 return true;
 
             return false;
         }
 
-        public bool IsAlertTextFormOpened()
+        public bool IsAlertTextFormOpened(string enterNameCheck)
         {
-            if (AlertTextForm.GetText() == "Please enter your name")
+            if (AlertUtil.GetText() == enterNameCheck)
                 return true;
 
             return false;
-        }
-        public string EnterText()
-        {
-            return AlertTextForm.EnterText();
         }
 
         public string GetEnteredTextResult()

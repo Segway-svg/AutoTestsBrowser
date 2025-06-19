@@ -5,5 +5,6 @@
         public List<InputInfo> InputInfo { get; set; }
         public string ChildFrame { get; set; }
         public string ParentFrame { get; set; }
+        public string ClickedAButton { get; set; }
     }
 }

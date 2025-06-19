@@ -1,4 +1,5 @@
-﻿using Task3.ConfigData.Configuration;
+﻿using Task3.ConfigData;
+using Task3.ConfigData.Configuration;
 using Task3.PageObject.Pages;
 
 namespace Task3.Tests
@@ -20,25 +21,27 @@ namespace Task3.Tests
 
             alertsFrameWindowPage.ClickAlertsTab();
             alertsFrameWindowPage.ClickAlertsClickMeButton();
-            alertsFrameWindowPage.IsAlertsFormClicked();
-            alertsFrameWindowPage.ClickAlertOk();
+            Assert.That(AlertUtil.GetText() == TestDataReader.TestData.ClickedAButton, "AlertsFrame was clicked");
+            AlertUtil.ClickOk();
+
 
             Assert.That(alertsFrameWindowPage.IsAlertClosed(), "Alerts from did not open");
 
             alertsFrameWindowPage.ClickConfirmButton();
-            alertsFrameWindowPage.ClickConfirmAlert();
-            alertsFrameWindowPage.IsConfirmAlertClicked();
+            AlertUtil.ClickOk();
+            alertsFrameWindowPage.IsConfirmAlertClicked("You selected Ok");
             alertsFrameWindowPage.ClickPromptButton();
 
-            Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened(), "Can't open Alert Text to Enter Form");
+            Assert.That(alertsFrameWindowPage.IsAlertTextFormOpened("Please enter your name"), "Can't open Alert Text to Enter Form");
 
-            var enteredText = alertsFrameWindowPage.EnterText();
+            var inputText = Guid.NewGuid().ToString();
+            AlertUtil.SendKeys(inputText);
             
-            alertsFrameWindowPage.ClickAlertOk();
+            AlertUtil.ClickOk();
 
             var resultText = alertsFrameWindowPage.GetEnteredTextResult();
 
-            Assert.That(enteredText == resultText, "Texts are different");
+            Assert.That(inputText == resultText, "Texts are different");
         }
     }
 }

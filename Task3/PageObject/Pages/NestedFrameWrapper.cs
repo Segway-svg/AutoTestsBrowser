@@ -6,22 +6,19 @@ namespace Task3.PageObject.Pages
 {
     public class NestedFrameWrapper : BasePage
     {
-        FrameWrapperElement FrameWrapperEl { get; set; } = new FrameWrapperElement(By.TagName("iframe"));
+        TextBlock FrameWrapperEl { get; set; } = new TextBlock(By.TagName("iframe"));
         private string FrameId { get; set; } = "frame1";
         private string ChildIframeAttribute { get; set; } = "srcdoc";
-
 
         public string GetChildIframeText()
         {
             EnterFrame();
 
-            var el = FrameWrapperEl.FindElement();
-
-            var text = el.GetAttribute(ChildIframeAttribute).ToString();
+            var attr = FrameWrapperEl.GetAttribute(ChildIframeAttribute);
 
             ExitFrame();
 
-            return text;
+            return attr;
         }
 
         public string GetParentFrameText()

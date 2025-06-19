@@ -31,7 +31,8 @@ namespace Task3.ConfigData.Configuration
             {
                 InputInfo = config.GetSection("InputInfo").Get<List<InputInfo>>(),
                 ChildFrame = config.GetSection("ChildFrame").Get<string>(),
-                ParentFrame = config.GetSection("ParentFrame").Get<string>()
+                ParentFrame = config.GetSection("ParentFrame").Get<string>(),
+                ClickedAButton = config.GetSection("ClickedAButton").Get<string>(),
             };
 
 

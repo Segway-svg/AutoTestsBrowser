@@ -8,7 +8,7 @@ namespace Task3.PageObject
     {
         protected By UniquePageLocator { get; set; }
 
-        public virtual bool IsPageOpened()
+        public bool IsPageOpened()
         {
             var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.DefaultWaitTimeout);
 
