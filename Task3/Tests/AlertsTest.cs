@@ -1,4 +1,5 @@
-﻿using Task3.PageObject.Pages;
+﻿using Task3.ConfigData.Configuration;
+using Task3.PageObject.Pages;
 
 namespace Task3.Tests
 {
@@ -9,13 +10,13 @@ namespace Task3.Tests
         {
             MainPage mainPage = new MainPage();
 
-            Assert.That(mainPage.IsMainPageOpened(), "Main page did not open");
+            Assert.That(mainPage.IsPageOpened(), "Main page did not open");
 
             mainPage.ClickAlertsButton();
 
             AlertsFrameWindowPage alertsFrameWindowPage = new AlertsFrameWindowPage();
 
-            Assert.That(alertsFrameWindowPage.IsAlertsFrameWindowPageOpened(), "AlertsFrameWindow page did not open");
+            Assert.That(alertsFrameWindowPage.IsPageOpened(), "AlertsFrameWindow page did not open");
 
             alertsFrameWindowPage.ClickAlertsTab();
             alertsFrameWindowPage.ClickAlertsClickMeButton();

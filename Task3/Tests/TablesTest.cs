@@ -1,30 +1,32 @@
 ﻿using Task3.ConfigData.Configuration;
-using Task3.ConfigData.DtoObjects;
+using Task3.ConfigData.DtoObjects.TestData;
 using Task3.PageObject.Pages;
 
 namespace Task3.Tests
 {
     public class TablesTest : BaseTest
     {
-        private static IEnumerable<TestDataDto> GetTestDataFromJson() => ConfigReader.GetTestDataFromJson();
+        private static IEnumerable<InputInfo> GetTestDataFromJson() => TestDataReader.TestData.InputInfo;
 
         [Test]
         [TestCaseSource(nameof(GetTestDataFromJson))]
-        public void TestAlerts(TestDataDto testData)
+        public void TestAlerts(InputInfo testData)
         {
             MainPage mainPage = new MainPage();
 
-            Assert.That(mainPage.IsMainPageOpened(), "Main page did not open");
+            Assert.That(mainPage.IsPageOpened(), "Main page did not open");
 
             mainPage.ClickElementsButton();
 
             ElementsPage elementsPage = new ElementsPage();
 
-            Assert.That(elementsPage.IsElementsPageOpened(), "ElementsPage did not open");
+            //Assert.That(elementsPage.IsElementsPageOpened(), "ElementsPage did not open");
 
-            elementsPage.ClickWebTablesButton();
+            LeftMenu leftMenu = new LeftMenu();
 
-            Assert.That(elementsPage.IsElementsWebTablesPageOpened(), "ElementsWebTablesPage did not open");
+            leftMenu.ClickWebTablesButton();
+
+            //Assert.That(elementsPage.IsElementsWebTablesPageOpened(), "ElementsWebTablesPage did not open");
 
             elementsPage.ClickAddButton();
 

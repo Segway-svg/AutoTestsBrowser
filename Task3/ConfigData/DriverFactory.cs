@@ -12,7 +12,7 @@ namespace Task3.ConfigData
         private static IWebDriver _driver;
         public static IWebDriver GetInstance()
         {
-            var browser = ConfigReader.Browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
+            var browser = ConfigDataReader.ConfigData.Browser.ToLower().Replace(" ", "").Replace("-", "").Trim();
 
             if (_driver == null)
             {
@@ -31,7 +31,7 @@ namespace Task3.ConfigData
                         _driver = new FirefoxDriver(fireFoxOptions);
                         break;
                     default:
-                        throw new ArgumentException($"Unsupported browser type: {ConfigReader.Browser}");
+                        throw new ArgumentException($"Unsupported browser type: {ConfigDataReader.ConfigData.Browser}");
                 }
             }
             return _driver;

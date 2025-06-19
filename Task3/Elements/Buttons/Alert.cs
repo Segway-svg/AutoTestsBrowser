@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using Task3.ConfigData;
+using Task3.ConfigData.Configuration;
 using Task3.ConfigData.Logger;
 
 namespace Task3.Elements.Buttons
@@ -8,11 +9,11 @@ namespace Task3.Elements.Buttons
     {
         public Alert() : base(null) { }
 
-        private IAlert GetCurrentAlert(int seconds)
+        private IAlert GetCurrentAlert()
         {
             try
             {
-                var wait = WaitUtils.GetWebDriverWait(seconds);
+                var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.DefaultWaitTimeout);
                 return wait.Until(driver =>
                 {
                     try
@@ -33,11 +34,11 @@ namespace Task3.Elements.Buttons
             }
         }
 
-        public override string GetText(int seconds)
+        public override string GetText()
         {
             try
             {
-                var alert = GetCurrentAlert(seconds);
+                var alert = GetCurrentAlert();
 
                 return alert.Text;
             }
@@ -48,15 +49,15 @@ namespace Task3.Elements.Buttons
             }
         }
 
-        public void ClickOk(int seconds)
+        public void ClickOk()
         {
-            var alert = GetCurrentAlert(seconds);
+            var alert = GetCurrentAlert();
             alert.Accept();
         }
 
-        public bool IsPresent(int seconds)
+        public bool IsPresent()
         {
-            if (GetCurrentAlert(seconds) == null)
+            if (GetCurrentAlert() == null)
             {
                 FileLogger.Log("Не найден элемент");
                 return false;
@@ -65,11 +66,11 @@ namespace Task3.Elements.Buttons
             return true;
         }
 
-        public string EnterText(int seconds)
+        public string EnterText()
         {
             var guid = Guid.NewGuid().ToString();
 
-            var alert = GetCurrentAlert(seconds);
+            var alert = GetCurrentAlert();
 
             alert.SendKeys(guid);
 

@@ -1,0 +1,9 @@
+﻿namespace Task3.ConfigData.DtoObjects.TestData
+{
+    public class TestDataDto
+    {
+        public List<InputInfo> InputInfo { get; set; }
+        public string ChildFrame { get; set; }
+        public string ParentFrame { get; set; }
+    }
+}

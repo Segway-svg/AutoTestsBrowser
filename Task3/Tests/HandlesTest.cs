@@ -13,13 +13,15 @@ namespace Task3.Tests
         {
             MainPage mainPage = new MainPage();
 
-            Assert.That(mainPage.IsMainPageOpened(), "Main page did not open");
+            Assert.That(mainPage.IsPageOpened(), "Main page did not open");
 
             mainPage.ClickAlertsButton();
 
             ElementsPage elementsPage = new ElementsPage();
 
-            elementsPage.ClickAlertsFrameWindowsTabButton();
+            LeftMenu leftMenu = new LeftMenu();
+
+            leftMenu.ClickAlertsFrameWindowsTabButton();
 
             elementsPage.ClickNewTabButton();
 
@@ -27,28 +29,31 @@ namespace Task3.Tests
 
             NewTab newTab = new NewTab();
 
-            Assert.That(newTab.IsNewTabOpened(), "New Tab did not open");
+            Assert.That(newTab.IsPageOpened(), "New Tab did not open");
 
             WindowsSwitcher.CloseNewTab();
 
-            Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
+            Assert.That(elementsPage.IsPageOpened(), "New Tab did not close");
+            //Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
 
-            elementsPage.ClickElementsTab();
+            leftMenu.ClickElementsTab();
 
-            Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
+            Assert.That(elementsPage.IsPageOpened(), "New Tab did not close");
 
-            elementsPage.ClickLinksTab();
+            leftMenu.IsPageOpened();
+
+            leftMenu.ClickLinksTab();
             elementsPage.ClickHomeLink();
 
             WindowsSwitcher.SwitchToNewTab();
 
             MainPage newMainPage = new MainPage();
 
-            newMainPage.IsMainPageOpened();
+            newMainPage.IsPageOpened();
 
             WindowsSwitcher.SwitchToPreviousTab();
 
-            Assert.That(elementsPage.IsElementsPageOpened(), "New Tab did not close");
+            Assert.That(elementsPage.IsPageOpened(), "New Tab did not close");
         }
     }
 }

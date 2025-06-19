@@ -11,11 +11,11 @@ namespace Task3.PageObject.Pages
         private string ChildIframeAttribute { get; set; } = "srcdoc";
 
 
-        public string GetChildIframeText(int seconds)
+        public string GetChildIframeText()
         {
             EnterFrame();
 
-            var el = FrameWrapperEl.FindElement(seconds);
+            var el = FrameWrapperEl.FindElement();
 
             var text = el.GetAttribute(ChildIframeAttribute).ToString();
 
@@ -24,7 +24,7 @@ namespace Task3.PageObject.Pages
             return text;
         }
 
-        public string GetParentFrameText(int seconds)
+        public string GetParentFrameText()
         {
             EnterFrame();
 

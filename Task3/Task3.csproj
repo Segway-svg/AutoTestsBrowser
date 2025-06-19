@@ -16,12 +16,18 @@
   </ItemGroup>
 
   <ItemGroup>
-	  <None Update="appsettings.json">
+	  <None Update="ConfigData.json">
 		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </None>
-  </ItemGroup>	
-	
-  <ItemGroup>
+  </ItemGroup>
+
+    <ItemGroup>
+	    <None Update="TestData.json">
+		    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	    </None>
+    </ItemGroup>
+
+	<ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.5" />

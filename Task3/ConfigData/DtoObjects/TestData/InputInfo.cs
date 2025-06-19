@@ -1,6 +1,6 @@
-﻿namespace Task3.ConfigData.DtoObjects
+﻿namespace Task3.ConfigData.DtoObjects.TestData
 {
-    public record class TestDataDto
+    public record class InputInfo
     {
         public string Name { get; set; }
         public string LastName { get; set; }

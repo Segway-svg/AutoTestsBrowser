@@ -1,9 +1,4 @@
 ﻿using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Task3.ConfigData;
 using Task3.Elements.Buttons;
 
@@ -15,22 +10,22 @@ namespace Task3.PageObject.Pages
         private string BigFrameId { get; set; } = "frame1";
         private string SmallFrameId { get; set; } = "frame2";
 
-        public string GetBigFrameTextPair(int seconds)
+        public string GetBigFrameTextPair()
         {
             EnterFrame(BigFrameId);
 
-            var text = FrameWrapperEl.FindElement(seconds).Text;
+            var text = FrameWrapperEl.FindElement().Text;
 
             ExitFrame();
 
             return text;
         }
 
-        public string GetSmallFrameTextPair(int seconds)
+        public string GetSmallFrameTextPair()
         {
             EnterFrame(SmallFrameId);
 
-            var text = FrameWrapperEl.FindElement(seconds).Text;
+            var text = FrameWrapperEl.FindElement().Text;
 
             ExitFrame();
 

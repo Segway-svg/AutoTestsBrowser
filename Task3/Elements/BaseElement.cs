@@ -1,6 +1,7 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using Task3.ConfigData;
+using Task3.ConfigData.Configuration;
 using Task3.ConfigData.Logger;
 
 namespace Task3.Elements
@@ -13,25 +14,25 @@ namespace Task3.Elements
             Locator = locator;
         }
 
-        public IWebElement FindElement(int seconds)
+        public IWebElement FindElement()
         {
-            var wait = WaitUtils.GetWebDriverWait(seconds);
+            var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.FindElementWaitTimeout);
 
             return wait.Until(drv => drv.FindElement(Locator));
         }
 
-        public List<IWebElement> FindElements(int seconds)
+        public List<IWebElement> FindElements()
         {
-            var wait = WaitUtils.GetWebDriverWait(seconds);
+            var wait = WaitUtils.GetWebDriverWait(ConfigDataReader.ConfigData.FindElementWaitTimeout);
 
             return wait.Until(drv => drv.FindElements(Locator)).ToList();
         }
 
-        protected bool IsDisplayed(int seconds)
+        protected bool IsDisplayed()
         {
             try
             {
-                return FindElement(seconds).Displayed;
+                return FindElement().Displayed;
             }
             catch
             {
@@ -40,16 +41,16 @@ namespace Task3.Elements
             }
         }
 
-        public virtual string GetText(int seconds)
+        public virtual string GetText()
         {
-            var textBlock = FindElement(seconds);
+            var textBlock = FindElement();
 
             return textBlock.Text;
         }
 
-        public void Click(int seconds)
+        public void Click()
         {
-            FindElement(seconds).Click();
+            FindElement().Click();
         }
     }
 }

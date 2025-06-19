@@ -1,0 +1,22 @@
+{
+  "InputInfo": [
+    {
+      "Name": "Steve",
+      "LastName": "Urie",
+      "Email": "email@mail.sus",
+      "Age": "20",
+      "Salary": "100500",
+      "Department": "Dep"
+    },
+    {
+      "Name": "Tom",
+      "LastName": "Cruise",
+      "Email": "TOPGUN@mail.sus",
+      "Age": "50",
+      "Salary": "999000000",
+      "Department": "WARNER BROS"
+    }
+  ],
+  "ChildFrame": "Child Iframe",
+  "ParentFrame": "Parent frame"
+}

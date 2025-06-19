@@ -4,29 +4,31 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Task3.ConfigData.DtoObjects;
+using Task3.ConfigData.DtoObjects.TestData;
 
 namespace Task3.Elements.Buttons
 {
     public class Table : BaseElement
     {
+        private const string rttd = "rt-td";
+
         public Table(By locator) : base(locator) { }
 
-        public void TableAction(int seconds)
+        public void TableAction()
         {
-            var table = FindElement(seconds);
+            var table = FindElement();
         }
 
-        public TestDataDto GetSubmittedRow(int seconds)
+        public InputInfo GetSubmittedRow()
         {
-            var rows = FindElements(seconds);
+            var rows = FindElements();
 
             var testSubmitRow = rows.LastOrDefault();
 
-            var elements = new List<IWebElement>(testSubmitRow.FindElements(By.ClassName("rt-td")));
+            var elements = new List<IWebElement>(testSubmitRow.FindElements(By.ClassName(rttd)));
 
 
-            return new TestDataDto()
+            return new InputInfo()
             {
                 Name = elements[0].Text,
                 LastName = elements[1].Text,

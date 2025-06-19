@@ -1,0 +1,11 @@
+{
+  "ConfigData": {
+    "Url" : "https://demoqa.com/",
+    "Browser" : "Chrome",
+    "MainPageWaitTimeout" : 10,
+    "FindElementWaitTimeout" : 10,
+    "FormWaitTimeout" : 6,
+    "DefaultWaitTimeout" : 5,
+    "LogFilePath" : "C:\\Users\\Сергей\\Desktop\\Logs"
+  }
+}

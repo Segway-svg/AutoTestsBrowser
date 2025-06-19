@@ -1,5 +1,6 @@
 using Task3.ConfigData;
 using Task3.ConfigData.Configuration;
+using Task3.ConfigData.Logger;
 
 namespace Task3.Tests
 {
@@ -8,16 +9,15 @@ namespace Task3.Tests
         [SetUp]
         public void Setup()
         {
-            ConfigReader.ConfigureData();
+            ConfigDataReader.GetConfig();
 
-            DriverFactory.GetInstance();
+            if (ConfigDataReader.ConfigData.Url == null)
+                Assert.Fail("Incorrect steam url in ConfigData.json");
 
-            if (ConfigReader.Url == null)
-                Assert.Fail("Incorrect steam url in appsettings.json");
-
-            DriverFactory.GetInstance().Navigate().GoToUrl(ConfigReader.Url);
-
+            DriverFactory.GetInstance().Navigate().GoToUrl(ConfigDataReader.ConfigData.Url);
             DriverFactory.GetInstance().Manage().Window.Maximize();
+
+            FileLogger.Initialize(ConfigDataReader.ConfigData.LogFilePath);
         }
 
         [TearDown]
