@@ -1,9 +1,7 @@
 using OpenQA.Selenium;
-using OpenQA.Selenium.BiDi.Communication;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Firefox;
 using Task3.ConfigData.Configuration;
-using Task3.Tests;
 
 namespace Task3.ConfigData
 {

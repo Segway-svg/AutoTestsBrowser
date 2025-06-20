@@ -1,10 +1,6 @@
 ﻿using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Task3.ConfigData.DtoObjects.TestData;
+using Task3.ConfigData.Utils;
 
 namespace Task3.Elements.Buttons
 {
@@ -14,14 +10,9 @@ namespace Task3.Elements.Buttons
 
         public Table(By locator) : base(locator) { }
 
-        public void TableAction()
-        {
-            var table = FindElement();
-        }
-
         public InputInfo GetSubmittedRow()
         {
-            var rows = FindElements();
+            var rows = WaitUtils.FindElements(Locator);
 
             var testSubmitRow = rows.LastOrDefault();
 

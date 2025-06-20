@@ -21,5 +21,6 @@
   "ParentFrame": "Parent frame",
   "ClickedAButton": "You clicked a button",
   "SelectedOk": "You selected Ok",
-  "PlsEnterName": "Please enter your name"
+  "PlsEnterName": "Please enter your name",
+  "EnteringData" : "Вводим текстовые данные",
 }

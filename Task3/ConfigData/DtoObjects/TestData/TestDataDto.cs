@@ -8,5 +8,6 @@
         public string ClickedAButton { get; set; }
         public string SelectedOk { get; set; }
         public string PlsEnterName { get; set; }
+        public string EnteringData { get; set; }
     }
 }

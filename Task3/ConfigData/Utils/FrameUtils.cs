@@ -2,7 +2,7 @@
 using Task3.Elements.Buttons;
 using Task3.PageObject.Pages;
 
-namespace Task3.ConfigData
+namespace Task3.ConfigData.Utils
 {
     public static class FrameUtils
     {

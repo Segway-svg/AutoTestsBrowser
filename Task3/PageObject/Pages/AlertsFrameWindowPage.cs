@@ -1,13 +1,12 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData;
-using Task3.ConfigData.Configuration;
+using Task3.ConfigData.Utils;
 using Task3.Elements.Buttons;
 
 namespace Task3.PageObject.Pages
 {
     public class AlertsFrameWindowPage : BasePage
     {
-        public AlertsFrameWindowPage() 
+        public AlertsFrameWindowPage()
         {
             UniquePageLocator = By.XPath("//*[@id='app']//*[@class='left-pannel']");
             Name = nameof(AlertsFrameWindowPage);
@@ -21,7 +20,7 @@ namespace Task3.PageObject.Pages
         private Button PromptButton => new Button(By.XPath("//*[@id='promtButton']"));
         private Button AlertsClickMeButton => new Button(By.XPath("//*[@id='alertButton']"));
         private Button ConfirmButton => new Button(By.XPath("//*[@id='confirmButton']"));
-        
+
         private const string YouEnteredStr = "You entered ";
 
         public void ClickAlertsTab()
@@ -47,6 +46,11 @@ namespace Task3.PageObject.Pages
         public void ClickConfirmButton()
         {
             ConfirmButton.Click();
+        }
+
+        public bool IsPromptButtonDisplayed()
+        {
+            return PromptButton.IsDisplayed();
         }
 
         public void ClickPromptButton()

@@ -1,6 +1,7 @@
 ﻿using OpenQA.Selenium;
 using Task3.ConfigData;
 using Task3.ConfigData.Configuration;
+using Task3.ConfigData.Utils;
 
 namespace Task3.PageObject
 {
@@ -14,20 +15,6 @@ namespace Task3.PageObject
             var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.DefaultWaitTimeout);
 
             return wait.Until(o => DriverFactory.GetInstance().FindElement(UniquePageLocator)).Displayed;
-        }
-
-        protected IWebElement GetElement(By locator)
-        {
-            var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.FindElementWaitTimeout);
-
-            return wait.Until(o => DriverFactory.GetInstance().FindElement(locator));
-        }
-
-        protected List<IWebElement> GetElements(By locator)
-        {
-            var wait = WaitUtils.GetWebDriverWait(ConfigManager.AppConfig.FindElementWaitTimeout);
-
-            return wait.Until(o => DriverFactory.GetInstance().FindElements(locator)).ToList();
         }
     }
 }

@@ -56,7 +56,8 @@ namespace Task3.ConfigData.Configuration
                 ParentFrame = _configuration["ParentFrame"],
                 ClickedAButton = _configuration["ClickedAButton"],
                 SelectedOk = _configuration["SelectedOk"],
-                PlsEnterName = _configuration["PlsEnterName"]
+                PlsEnterName = _configuration["PlsEnterName"],
+                EnteringData = _configuration["EnteringData"],
             };
         }
     }

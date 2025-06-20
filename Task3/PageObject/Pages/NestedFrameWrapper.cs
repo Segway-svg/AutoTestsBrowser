@@ -1,5 +1,6 @@
 ﻿using OpenQA.Selenium;
 using Task3.ConfigData;
+using Task3.ConfigData.Utils;
 using Task3.Elements.Buttons;
 
 namespace Task3.PageObject.Pages
@@ -16,37 +17,26 @@ namespace Task3.PageObject.Pages
 
         public string GetChildIframeText()
         {
-            EnterFrame();
+            NestedFrameUtils.EnterFrame(FrameId);
 
             var attr = FrameWrapperEl.GetAttribute(ChildIframeAttribute);
 
-            ExitFrame();
+            NestedFrameUtils.ExitFrame();
 
             return attr;
         }
 
         public string GetParentFrameText()
         {
-            EnterFrame();
+            NestedFrameUtils.EnterFrame(FrameId);
 
             var bodyText = DriverFactory.GetInstance()
                 .FindElement(By.TagName("body"))
                 .Text;
 
-            ExitFrame();
+            NestedFrameUtils.ExitFrame();
 
             return bodyText;
-        }
-
-        public void EnterFrame()
-        {
-            DriverFactory.GetInstance().SwitchTo().Frame(FrameId);
-
-        }
-
-        public void ExitFrame()
-        {
-            DriverFactory.GetInstance().SwitchTo().DefaultContent();
         }
     }
 }

@@ -1,5 +1,5 @@
-﻿using Task3.ConfigData;
-using Task3.ConfigData.Configuration;
+﻿using Task3.ConfigData.Configuration;
+using Task3.ConfigData.Utils;
 using Task3.PageObject.Pages;
 
 namespace Task3.Tests

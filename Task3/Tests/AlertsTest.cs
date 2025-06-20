@@ -1,5 +1,5 @@
-﻿using Task3.ConfigData;
-using Task3.ConfigData.Configuration;
+﻿using Task3.ConfigData.Configuration;
+using Task3.ConfigData.Utils;
 using Task3.PageObject.Pages;
 
 namespace Task3.Tests
@@ -26,13 +26,15 @@ namespace Task3.Tests
             
             AlertUtil.ClickOk();
 
-            Assert.That(!AlertUtil.IsPresent(), "Alerts from did not open");
+            Assert.That(!AlertUtil.IsAlertPresent(), "Alerts from did not open");
 
             alertsFrameWindowPage.ClickConfirmButton();
 
             AlertUtil.ClickOk();
 
             Assert.That(alertsFrameWindowPage.IsConfirmAlertClicked(ConfigManager.TestData.SelectedOk), "Confirm Alert Clicked");
+
+            alertsFrameWindowPage.IsPromptButtonDisplayed();
 
             alertsFrameWindowPage.ClickPromptButton();
 

@@ -1,5 +1,5 @@
 ﻿using OpenQA.Selenium;
-using Task3.ConfigData;
+using Task3.ConfigData.Utils;
 
 namespace Task3.Elements.Buttons
 {
@@ -9,7 +9,7 @@ namespace Task3.Elements.Buttons
 
         public void FillIn(string text)
         {
-            var element = FindElement();
+            var element = WaitUtils.FindElement(Locator);
 
             element.SendKeys(text);
         }
